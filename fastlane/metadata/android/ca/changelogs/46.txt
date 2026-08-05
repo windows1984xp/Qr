@@ -1,0 +1,8 @@
+1.25.1
+
+Canvis complets aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Afegir el suport per a marges al voltant de les imatges de codis de barres.
+- Traduccions actualitzades (Weblate).
+- Versió de Kotlin i dependències actualitzades.
+- Algunes adaptacions del codi.

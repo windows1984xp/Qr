@@ -1,0 +1,10 @@
+1.18.0
+
+Canvis complets aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Traduccions actualitzades (utilitzant Weblate)
+- Afegida la traducció a l'italià (gràcies a Kevin Concilio)
+- Afegit el canvi d'idioma a dispositius que utilitzen Android 7 o superior (gràcies a Hu Shenghao).
+- Afegida l'exportació de la base de dades en CSV i JSON.
+- Afegida la importació de fitxers JSON a la base de dades.
+- Actualització de dependències.

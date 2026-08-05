@@ -1,0 +1,11 @@
+1.20.0
+
+Canvis complets aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Afegida la traducció a l'ucraïnès (thanks to Сергій).
+- Traduccions actualitzades (amb Weblate).
+- Dependències actualitzades.
+- Corregit el mosaic que no funcionava en alguns dispositius amb Android 14.
+- Afegida la funció per modificar un codi de barres escanejat.
+- Alguns canvis gràfics.
+- Algunes millores i optimitzacions del codi.

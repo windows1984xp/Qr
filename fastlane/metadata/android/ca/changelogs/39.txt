@@ -1,0 +1,9 @@
+1.21.0
+
+Canvis complets aquí: : https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Afegida la traducció al romanès (gràcies a richard01000).
+- Afegida la traducció al danès (gràcies a Guillaume).
+- Actualització de traduccions (Weblate).
+- Corregida una excepció que es donava en escanejar via càmera en alguns dispositius.
+- Actualitzada la versió de Kotlin.

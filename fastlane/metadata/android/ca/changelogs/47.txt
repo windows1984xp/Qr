@@ -1,0 +1,7 @@
+1.25.1
+
+Canvis complets aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Traduccions actualitzades (Weblate).
+- Canvi de la unitat de marge de la imatge de codis de barres: ara està en píxels en lloc de tant per cent.
+- S'han afegit botons per ajustar el valor del marge de manera precisa.
