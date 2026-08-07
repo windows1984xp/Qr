@@ -1,6 +1,6 @@
 1.20.0
 
-Canvis complets aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+Llista completa de canvis aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
 
 - Afegida la traducció a l'ucraïnès (thanks to Сергій).
 - Traduccions actualitzades (amb Weblate).

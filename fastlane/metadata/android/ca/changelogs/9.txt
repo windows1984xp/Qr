@@ -1,0 +1,3 @@
+- Actualització de dependències.
+- Corregir el llançament de l'aplicació amb les dreceres que no funcionaven per a"historial" i "generar".
+- Corregir l'escaneig des d'una imatge quan s'escaneja des d'una aplicació externa (intent-filter).

@@ -1,0 +1,10 @@
+1.25.0
+
+Llista completa de canvis aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Afegida la traducció completa al tàmil (gràcies a தமிழ்நேரம்).
+- Afegida la traducció completa al lituà (gràcies a Rokas Bo).
+- Traduccions actualitzades (Weblate).
+- Afegit el suport per a "com.google.zxing.client.android.ENCODE" per codificar i generar codis de barres des d'aplicacions de tercers.
+- Afegida una funció per assignar un nom a un codi de barres.
+- Dependències actualitzades.

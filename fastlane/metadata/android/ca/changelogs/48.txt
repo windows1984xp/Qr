@@ -1,0 +1,7 @@
+1.25.3
+
+Llista completa de canvis aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Traduccions actualitzades (Weblate).
+- Corregida una fallada que podia aparèixer en afegir una xarxa Wifi des d'un codi QR (gràcies a Markus Fisch).
+- Dependències actualitzades.

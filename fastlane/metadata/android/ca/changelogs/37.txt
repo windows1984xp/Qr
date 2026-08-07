@@ -1,6 +1,6 @@
 1.19.0
 
-Canvis complets aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+Llista completa de canvis aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
 
 - Afegida la traducció a l'àrab (gràcies a testing150) (amb Weblate)
 - Traduccions actualitzades (amb Weblate)

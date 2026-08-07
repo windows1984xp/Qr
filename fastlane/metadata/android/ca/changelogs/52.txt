@@ -1,0 +1,7 @@
+1.26.3
+
+Llista completa de canvis aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Corregida una incidència on els codis de barres 1D ja no es detectaven horitzontalment.
+- Traduccions actualitzades (Weblate).
+- Dependències actualitzades.
