@@ -123,7 +123,7 @@
     <!-- Overview -->
     <string name="quality_label">Produktqualität</string>
     <string name="nutriscore_entitled_label">Nutri-Score</string>
-    <string name="nutriscore_description">Der Nutri-Score ist eine Lebensmittel-Kennzeichnung, welche aufzeigt, wie ausgewogen ein Produkt auf einer Skala von A bis E zusammengesetzt ist. Zu den <b>positiven Aspekten</b> gehören der Gehalt an Früchten, Gemüse, Hülsenfrüchten, Nüssen, gewissen Ölen, Nahrungsfasern und Eiweiss. Umgekehrt tendiert der Score umso stärker in den <b>roten Bereich</b>, je mehr Zucker, Salz, gesättigte Fettsäuren und Energie ein Lebensmittel enthält.</string>
+    <string name="nutriscore_description">Der Nutri-Score ist eine Lebensmittel-Kennzeichnung, welche aufzeigt, wie ausgewogen ein Produkt auf einer Skala von A bis E zusammengesetzt ist. Zu den <b>positiven Aspekten</b> gehören der Gehalt an Früchten, Gemüse, Hülsenfrüchten, Nüssen, gewissen Ölen, Nahrungsfasern und Eiweiß. Umgekehrt tendiert der Score umso stärker in den <b>roten Bereich</b>, je mehr Zucker, Salz, gesättigte Fettsäuren und Energie ein Lebensmittel enthält.</string>
     <string name="nutriscore_description_a">Sehr günstige Nährstoffzusammensetzung</string>
     <string name="nutriscore_description_b">Günstige Nährstoffzusammensetzung</string>
     <string name="nutriscore_description_c">Durchschnittliche Nährstoffzusammensetzung</string>
@@ -335,9 +335,9 @@
     <string name="error_barcode_wrong_key_message">%1$ste Zahl (Prüfziffer) sollte %2$s sein.</string>
     <string name="error_barcode_encoding_iso_8859_1_error_message">Sonderzeichen werden von diesem Barcode-Typ nicht unterstützt.</string>
     <string name="error_barcode_encoding_us_ascii_error_message">Sonderzeichen werden für diesen Barcode-Typ nicht unterstützt.</string>
-    <string name="error_barcode_93_regex_error_message">Der "Code 93" Barcode kann 26 Großbuchstaben, Zahlen (0 bis 9), so wie die 8 Sonderzeichen « -, ., Leerzeichen, *, $, /, +, % » codieren. Kleinbuchstaben und andere Sonderzeichen werden von diesem Barcode nicht unterstützt.</string>
+    <string name="error_barcode_93_regex_error_message">Der Code-93-Barcode kann 26 Großbuchstaben, Zahlen (0 bis 9), so wie die 8 Sonderzeichen « -, ., Leerzeichen, *, $, /, +, % » codieren. Kleinbuchstaben und andere Sonderzeichen werden von diesem Barcode nicht unterstützt.</string>
     <string name="error_barcode_39_regex_error_message">Der Code-39-Barcode kann 26 Großbuchstaben, Zahlen (0 bis 9) sowie die 7 Sonderzeichen „ -, ., Leerzeichen, $, /, +, % “ kodieren. Kleinbuchstaben und andere Sonderzeichen werden von diesem Barcode nicht unterstützt.</string>
-    <string name="error_barcode_codabar_regex_error_message">Der Codabar-Barcode kann Zahlen (0 bis 9) sowie die 6 Sonderzeichen „ -, $, :, /, ., + “ codieren. Außerdem dürfen die Buchstaben A, B, C or D an erster und letzter Stelle im Barcode verwendet werden, um den Anfang und das Ende zu definieren.</string>
+    <string name="error_barcode_codabar_regex_error_message">Der Codabar-Barcode kann Zahlen (0 bis 9) sowie die 6 Sonderzeichen „ -, $, :, /, ., + “ codieren. Außerdem dürfen die Buchstaben A, B, C oder D an erster und letzter Stelle im Barcode verwendet werden, um den Anfang und das Ende zu definieren.</string>
     <string name="error_barcode_itf_error_message">Der ITF-Barcode muss aus einer geraden Anzahl an Zeichen bestehen.</string>
     <string name="error_barcode_upc_e_not_start_with_0_error_message">Der UPC-E-Barcode muss mit einer 0 beginnen.</string>
     <string name="error_barcode_qr_url_format_message">Eine Webadresse muss mit "http://" oder "https://" beginnen</string>
@@ -511,7 +511,7 @@
     <string name="preferences_information_about_remote_api_manual_search_title">Manuelle Suche</string>
     <string name="preferences_information_about_remote_api_manual_search_description">Wenn die Option „%1$s“ deaktiviert ist, werden beim Scannen eines Produktbarcodes keine Informationen von den Remote-Servern (remote, engl. = entfernt) abgerufen. Du kannst jedoch jederzeit manuell nach Informationen über das gescannte Produkt suchen. Klicke dazu nach dem Scannen des Produkts auf das Symbol in der Menüleiste. Du kannst dann eine Schnittstelle (API) für die Suche auswählen.</string>
     <string name="preferences_information_about_remote_api_about_books_title">Bücher</string>
-    <string name="preferences_information_about_remote_api_about_books_description">Wenn es sich bei dem zu scannenden Produkt um ein Buch handelt, musst Du die Schnittstelle (API), über die Du nach Informationen suchst, nicht angeben. Der Barcode eines Buches ist identifizierbar, da er immer mit den Ziffern „978” beginnt. Die Suche wird automatisch in Open Library durchgeführt.</string>
+    <string name="preferences_information_about_remote_api_about_books_description">Wenn es sich bei dem zu scannenden Produkt um ein Buch handelt, musst Du die Schnittstelle (API), über die Du nach Informationen suchst, nicht angeben. Der Barcode eines Buches ist identifizierbar, da er immer mit den Ziffern „978“ beginnt. Die Suche wird automatisch in Open Library durchgeführt.</string>
     <!-- Scan Settings -->
     <string name="preferences_scan_title">Scan</string>
     <string name="preferences_switch_scan_use_camera_x_api_label">CameraX-Schnittstelle (API) verwenden</string>
@@ -549,7 +549,7 @@
     <string name="permission_query_all_packages_label">Abfrage aller Datenpakete</string>
     <string name="permission_query_all_packages_description_label">Nützlich, um einen QR-Code einer installierten App zu erzeugen.</string>
     <!-- About BDD -->
-    <string name="bdd_open_food_facts_description_label">Open Food Facts ist eine freie, Online-Crowdsourcing-Datenbank von Lebensmittelprodukten aus der ganzen Welt. Sie listet alle auf dem Produktlabel gekennzeichneten Informationen wie z. B. Zutaten, Allergene und Nährwerte.</string>
+    <string name="bdd_open_food_facts_description_label">Open Food Facts ist eine freie Online-Crowdsourcing-Datenbank von Lebensmittelprodukten aus der ganzen Welt. Sie listet alle auf dem Produktlabel gekennzeichneten Informationen wie z. B. Zutaten, Allergene und Nährwerte.</string>
     <string name="bdd_open_pet_food_facts_description_label">Open Pet Food Facts ist eine freie, Online-Crowdsourcing-Datenbank von Tierfutterprodukten.</string>
     <string name="bdd_open_beauty_facts_description_label">Open Beauty Facts ist eine freie, Online-Crowdsourcing-Datenbank von Kosmetikprodukten.</string>
     <string name="bdd_music_brainz_description_label">MusicBrainz ist eine freie Musikbibliothek, die Musikmetadaten sammelt und diese öffentlich zur Verfügung stellt.</string>
