@@ -264,8 +264,8 @@
     <string name="matrix_uri_upi_id_label">UPI ID</string>
     <string name="matrix_uri_upi_payee_name_label">Nombre del beneficiario</string>
     <string name="matrix_uri_upi_amount_label">Importe</string>
-    <string name="matrix_uri_upi_currency_label">Currency</string>
-    <string name="matrix_uri_upi_description_label">Description</string>
+    <string name="matrix_uri_upi_currency_label">Moneda</string>
+    <string name="matrix_uri_upi_description_label">Descripción</string>
     <!-- Matrix Barcode URL Localisation Analysis -->
     <string name="matrix_localisation_latitude_label">Latitud</string>
     <string name="matrix_localisation_longitude_label">Longitud</string>
@@ -291,7 +291,7 @@
     <string name="snack_bar_message_save_bitmap_error">La imagen no se ha guardado… \n¿Memoria insuficiente?</string>
     <string name="snack_bar_message_share_bitmap_error">Ha ocurrido un error durante la configuración de compartir.</string>
     <!-- Actions -->
-    <string name="actions_label">Actions</string>
+    <string name="actions_label">Acciones</string>
     <string name="intent_chooser_share_title">"Compartir con…"</string>
     <string name="intent_chooser_mail_title">Enviar correo electrónico…</string>
     <string name="copy_barcode_label">Copiar el código de barras</string>
