@@ -1,4 +1,4 @@
 1.8.1
 
-- Remediere: S-a adăugat implementarea API cameraX la scanarea printrun Intent.
+- Remediere: S-a adăugat implementarea API cameraX la scanarea printr-un Intent.
 - Actualizarea dependențelor.

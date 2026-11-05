@@ -6,4 +6,4 @@
 - S-a adăugat selecția și ștergerea mai multor elemente din istoric.
 - S-a adăugat ștergerea unui articol din vizualizarea rezultatelor.
 - Îmbunătățirea culorilor și stilului.
-- Îmbunătățiri ale codul.
+- Îmbunătățiri ale codului.

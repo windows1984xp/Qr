@@ -1,0 +1,7 @@
+1.25.2
+
+Jurnalul complet al modificărilor aici: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Traduceri actualizate (Weblate).
+- Schimbată unitatea marginii imaginii codului de bare: acum se exprimă în pixeli, nu în procente.
+- Adăugate butoane pentru setarea mai precisă a valorii marginii.

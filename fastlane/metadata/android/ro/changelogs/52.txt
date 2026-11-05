@@ -1,0 +1,7 @@
+1.26.3
+
+Jurnalul complet al modificărilor aici: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Corectată o problemă prin care codurile de bare 1D nu mai erau detectate orizontal.
+- Traduceri actualizate (Weblate).
+- Actualizate dependențele.

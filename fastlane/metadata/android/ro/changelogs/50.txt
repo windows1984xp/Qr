@@ -1,0 +1,7 @@
+1.26.1
+
+Jurnalul complet al modificărilor aici: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Traduceri actualizate (Weblate).
+- Câteva ajustări ale pictogramelor de scurtătură.
+- Actualizate dependențele.
