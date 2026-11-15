@@ -1,0 +1,10 @@
+1.18.0
+
+変更履歴の全文はこちら: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- 翻訳を更新（Weblateを使用）。
+- イタリア語の翻訳を追加（Kevin Concilioさんに感謝）。
+- Android 7以降のデバイスで言語を切り替える機能を追加（Hu Shenghaoさんに感謝）。
+- データベースをCSV形式とJSON形式でエクスポートする機能を追加。
+- JSONファイルをデータベースにインポートする機能を追加。
+- 依存関係を更新。

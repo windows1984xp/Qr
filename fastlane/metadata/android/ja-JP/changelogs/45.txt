@@ -1,0 +1,10 @@
+1.25.0
+
+変更履歴の全文はこちら: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- タミル語の翻訳を完成（தமிழ்நேரம்さんに感謝）。
+- リトアニア語の翻訳を完成（Rokas Boさんに感謝）。
+- 翻訳を更新（Weblateを使用）。
+- サードパーティーアプリからバーコードを符号化・生成できるように、「com.google.zxing.client.android.ENCODE」Intentへの対応を追加。
+- バーコードに名前を付ける機能を追加。
+- 依存関係を更新。
