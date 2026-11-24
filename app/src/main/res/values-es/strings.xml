@@ -9,7 +9,7 @@
     <string name="go_to_dialog_label">Ir al sitio web</string>
     <!-- ImageView Description -->
     <string name="image_view_description_flag">Bandera</string>
-    <string name="image_view_description_logo">Logo</string>
+    <string name="image_view_description_logo">Logotipo</string>
     <string name="image_view_description_type_icon">Tipo</string>
     <string name="image_view_description_bar_code">Código de barras</string>
     <string name="image_view_description_icon">Icono</string>
@@ -117,7 +117,7 @@
     <string name="scan_error_internet_information_label">¡No se obtuvo ninguna información sobre el producto porque parece que no hay conexión a internet!</string>
     <string name="scan_error_message_label">Mensaje de error: </string>
     <!-- Food Beauty and Pet Food Product -->
-    <string name="overview_tab_label">Descripción</string>
+    <string name="overview_tab_label">Visión de conjunto</string>
     <string name="ingredients_label">Ingredientes</string>
     <string name="nutrition_facts_tab_label">Nutrición</string>
     <!-- Overview -->
