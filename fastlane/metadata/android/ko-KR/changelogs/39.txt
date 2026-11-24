@@ -1,0 +1,9 @@
+1.21.0
+
+전체 변경 내역: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- 루마니아어 번역 추가 (감사: richard01000).
+- 네덜란드어 번역 추가 (감사: Guillaume).
+- 번역 업데이트 (Weblate).
+- 일부 기기에서 카메라로 스캔할 때 발생하던 예외 수정.
+- Kotlin 버전 업데이트.

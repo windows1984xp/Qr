@@ -1,0 +1,9 @@
+1.24.1
+
+전체 변경 내역: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- 세르비아어 전체 번역 추가 (감사: eevan78).
+- 불가리아어 일부 번역 추가 (감사: trunars).
+- 번역 업데이트 (Weblate).
+- 텍스트 스타일 일부 조정.
+- 의존성 업데이트.

@@ -1,0 +1,10 @@
+1.25.0
+
+전체 변경 내역: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- 타밀어 전체 번역 추가 (감사: தமிழ்நேரம்).
+- 리투아니아어 전체 번역 추가 (감사: Rokas Bo).
+- 번역 업데이트 (Weblate).
+- 서드파티 앱에서 바코드를 인코딩하고 생성할 수 있도록 "com.google.zxing.client.android.ENCODE" 인텐트 지원 추가.
+- 바코드에 이름을 지정하는 기능 추가.
+- 의존성 업데이트.

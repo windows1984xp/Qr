@@ -1,0 +1,4 @@
+- OpenFoodFacts 검색 시 "java.lang.NumberFormatException: empty String" 오류 수정.
+- 영양 성분표의 "1회 제공량당" 값이 잘못 표시되던 문제 수정.
+- 일부 개선.
+- 의존성 업데이트.

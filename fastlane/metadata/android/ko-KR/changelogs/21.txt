@@ -1,0 +1,9 @@
+1.9.0
+
+- 새 아이콘 및 스플래시 화면의 애니메이션 아이콘.
+- 바코드 생성 화면 간 전환 애니메이션 추가.
+- BottomNavigationView 아이콘 애니메이션 추가.
+- 코드 및 스타일 개선. Spinner 컴포넌트를 MaterialAutoCompleteTextView로 교체.
+- Roboto 글꼴 제거. 이제 시스템 글꼴을 사용합니다.
+- 시스템 기능 추가.
+- 러시아어 번역 업데이트 (감사: s s).

@@ -1,0 +1,9 @@
+1.24.0
+
+전체 변경 내역: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- 번역 업데이트 (Weblate).
+- 일부 그래픽 오류 수정.
+- 가독성 향상을 위해 텍스트 스타일 변경.
+- OLED 블랙 테마 변경.
+- 일부 소소한 개선.

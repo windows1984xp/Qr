@@ -1,0 +1,11 @@
+1.19.0
+
+전체 변경 내역: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- 아랍어 전체 번역 추가 (감사: testing150) (Weblate 사용).
+- 번역 업데이트 (Weblate 사용).
+- SDK 34(Android 14) 및 의존성 업데이트.
+- 생성한 바코드의 색상과 크기를 변경하는 기능 추가.
+- 바코드 생성 성능 개선.
+- 안정성 개선 및 일부 충돌 수정.
+- 일부 UX/UI 개선.

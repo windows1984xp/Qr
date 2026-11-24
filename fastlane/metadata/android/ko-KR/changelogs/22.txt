@@ -1,0 +1,5 @@
+1.9.1
+
+- Material3을 완전히 적용하고 Material You를 더 잘 지원하도록 스타일 재설계.
+- 바로 가기 아이콘 색상 변경.
+- 새 OpenFoodFacts 로고 적용.
