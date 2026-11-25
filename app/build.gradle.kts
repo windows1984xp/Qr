@@ -6,13 +6,13 @@ plugins {
 android {
     namespace = "com.atharok.barcodescanner"
     compileSdk {
-        version = release(36)
+        version = release(37)
     }
 
     defaultConfig {
         applicationId = "com.atharok.barcodescanner"
-        minSdk = 23
-        targetSdk = 36
+        minSdk = 24
+        targetSdk = 37
         versionCode = 52
         versionName = "1.26.3"
 

@@ -105,7 +105,7 @@ abstract class BaseFragment: Fragment() {
             val inputMethodManager: InputMethodManager = get()
             inputMethodManager.hideSoftInputFromWindow(
                 currentView.windowToken,
-                InputMethodManager.HIDE_NOT_ALWAYS
+                0
             )
         }
     }

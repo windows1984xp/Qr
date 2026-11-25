@@ -82,7 +82,7 @@ class BarcodeFormCreatorQrEpcFragment: AbstractBarcodeFormCreatorQrFragment() {
         if(name.isBlank()){
             viewBinding.fragmentBarcodeFormCreatorQrEpcNameErrorTextView.visibility = View.VISIBLE
             nameInputEditText.requestFocus()
-            inputMethodManager.showSoftInput(nameInputEditText, InputMethodManager.SHOW_IMPLICIT)
+            inputMethodManager.showSoftInput(nameInputEditText, 0)
             return ""
         }
 
@@ -91,7 +91,7 @@ class BarcodeFormCreatorQrEpcFragment: AbstractBarcodeFormCreatorQrFragment() {
         if(!iban.verify(ibanText)) {
             viewBinding.fragmentBarcodeFormCreatorQrEpcIbanErrorTextView.visibility = View.VISIBLE
             ibanInputEditText.requestFocus()
-            inputMethodManager.showSoftInput(ibanInputEditText, InputMethodManager.SHOW_IMPLICIT)
+            inputMethodManager.showSoftInput(ibanInputEditText, 0)
             return ""
         }
 
