@@ -1,0 +1,9 @@
+1.24.1
+
+変更履歴の全文はこちら: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- セルビア語の翻訳を完成（eevan78さんに感謝）。
+- ブルガリア語の翻訳を一部追加（trunarsさんに感謝）。
+- 翻訳を更新（Weblateを使用）。
+- テキストのスタイルを一部調整。
+- 依存関係を更新。

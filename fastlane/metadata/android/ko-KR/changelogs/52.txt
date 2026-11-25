@@ -1,0 +1,7 @@
+1.26.3
+
+전체 변경 내역: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- 1차원 바코드가 가로 방향으로 인식되지 않던 문제 수정.
+- 번역 업데이트 (Weblate).
+- 의존성 업데이트.

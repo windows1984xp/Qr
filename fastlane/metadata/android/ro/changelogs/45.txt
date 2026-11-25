@@ -1,0 +1,10 @@
+1.25.0
+
+Jurnalul complet: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Adăugată traducerea completă în tamilă (mulțumiri lui தமிழ்நேரம்).
+- Adăugată traducerea completă în lituaniană (mulțumiri lui Rokas Bo).
+- Traduceri actualizate (Weblate).
+- Adăugat suport pentru Intent-ul „com.google.zxing.client.android.ENCODE" pentru generarea codurilor de bare din aplicații terțe.
+- Posibilitatea de a atribui un nume unui cod de bare.
+- Actualizate dependențele.

@@ -9,7 +9,7 @@ Colectați informații despre un produs în timpul unei scanări:
 • Cosmetice cu Open Beauty Facts
 • Produse alimentare pentru animale de companie cu Open Pet Food Facts
 • Cărți cu Open Library
-• CD-uri de muzică, viniluri... cu MusicBrainz
+• CD-uri de muzică, viniluri… cu MusicBrainz
 
 Caracteristicile aplicației:
 • Îndreptați pur și simplu camera smartphone-ului către un cod de bare și primiți instantaneu informații despre acesta. De asemenea, puteți scana coduri de bare printr-o imagine din smartphone-ul dvs.

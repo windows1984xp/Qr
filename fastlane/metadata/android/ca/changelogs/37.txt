@@ -1,0 +1,11 @@
+1.19.0
+
+Llista completa de canvis aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Afegida la traducció a l'àrab (gràcies a testing150) (amb Weblate)
+- Traduccions actualitzades (amb Weblate)
+- Actualitzat a SDK 34 (Android 14) i dependències.
+- S'ha afegit la possibilitat de canviar el color i la mida dels codis de barres generats.
+- Millores de rendiment durant la creació de codis de barres.
+- Millores d'estabilitat i correcció d'alguns errors.
+- Millores de l'interfície d'usuari.

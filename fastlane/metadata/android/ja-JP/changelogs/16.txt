@@ -1,0 +1,13 @@
+1.6.0
+
+- ロシア語の翻訳を開始（s sさんに感謝）。
+- GlideとGlideToVectorYouの依存関係をCoilに置き換え。
+- Android 5で発生するクラッシュを修正。
+- コードを改善。
+
+1.5.1
+
+- OpenFoodFactsで検索した際に発生する「java.lang.NumberFormatException: empty String」エラーを修正。
+- 栄養成分表の「1食分あたり」に表示される誤った値を修正。
+- いくつかの改善。
+- 依存関係を更新。

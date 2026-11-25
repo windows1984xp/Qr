@@ -1,0 +1,3 @@
+- Afegit "intent-filter" que permet escanejar un codi de barres des d'una aplicació externa.
+- Afegit un botó per desactivar la rotació automàtica de la finestra durant un escaneig.
+- Dependències actualitzades.

@@ -7,4 +7,4 @@
 - S-a adăugat un buton „adăugați la istoric” în acțiuni, dacă articolul nu este prezent în istoric.
 - Remediați detectarea unui cod de bare de culoare deschisă pe un fundal întunecat printr-o imagine.
 - S-a adăugat generarea unui cod Qr din locație.
-- Adăugarea unei apăsări lungi pe textele analizelor pentru codurilor de bare.
+- Adăugarea unei apăsări lungi pe textele analizelor codurilor de bare.

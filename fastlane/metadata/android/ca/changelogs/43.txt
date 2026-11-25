@@ -1,0 +1,9 @@
+1.24.1
+
+Llista completa de canvis aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Afegida la traducció completa al serbi (gràcies a eevan78).
+- Afegida la traducció parcial al búlgar (gràcies a trunars).
+- Traduccions actualitzades (Weblate).
+- Alguns ajustos als estils de text.
+- Dependències actualitzades.

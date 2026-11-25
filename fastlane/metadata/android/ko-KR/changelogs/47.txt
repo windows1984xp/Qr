@@ -1,0 +1,7 @@
+1.25.2
+
+전체 변경 내역: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- 번역 업데이트 (Weblate).
+- 바코드 이미지 여백 단위 변경: 이제 백분율 대신 픽셀로 지정합니다.
+- 여백 값을 더 정밀하게 설정할 수 있는 버튼 추가.

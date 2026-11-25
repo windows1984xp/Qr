@@ -269,7 +269,7 @@
     <string name="matrix_wifi_is_hidden_label">Caché</string>
     <string name="matrix_wifi_anonymous_identity_label">Identité anonyme</string>
     <string name="matrix_wifi_identity_label">Identité</string>
-    <string name="matrix_wifi_eap_method_label">Eap Method</string>
+    <string name="matrix_wifi_eap_method_label">EAP Method</string>
     <string name="matrix_wifi_phase_2_method_label">Phase 2 Method</string>
     <!-- Matrix Barcode URL Analysis -->
     <string name="matrix_uri_url_label">URL</string>

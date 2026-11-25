@@ -1,0 +1,13 @@
+1.6.0
+
+- 러시아어 번역 시작 (감사: s s).
+- Glide 및 GlideToVectorYou 의존성을 Coil로 교체.
+- Android 5에서 발생하던 충돌 수정.
+- 코드 개선.
+
+1.5.1
+
+- OpenFoodFacts 검색 시 "java.lang.NumberFormatException: empty String" 오류 수정.
+- 영양 성분표의 "1회 제공량당" 값이 잘못 표시되던 문제 수정.
+- 일부 개선.
+- 의존성 업데이트.

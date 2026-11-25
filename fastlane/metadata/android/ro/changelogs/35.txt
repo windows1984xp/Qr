@@ -13,5 +13,5 @@ Traducere (folosind Weblate):
 - Traducere actualizată în norvegiană bokmål (Mulțumită lui Allan Nordhøy).
 - Traducere în chineză (simplificată) actualizată (Mulțumită lui 御坂13766号 și Red Star Over Earth).
 - Traducere în limba poloneză actualizată (Mulțumită lui Eryk Michalak).
-- Traducere în limba turceasca actualizată (Mulțumită lui abfreeman).
+- Traducere în limba turcească actualizată (Mulțumită lui abfreeman).
 - Traducere în limba spaniolă actualizată (Mulțumită lui gallegonovato).

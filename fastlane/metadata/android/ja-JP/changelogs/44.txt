@@ -1,0 +1,11 @@
+1.24.2
+
+変更履歴の全文はこちら: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- ペルシア語の翻訳を完成（Alireza Rashidiさんに感謝）。
+- 韓国語の翻訳を一部追加（skyblue7070さんに感謝）。
+- ノルウェー語（ニーノシュク）の翻訳を一部追加（niedzwiedz63さんに感謝）。
+- 翻訳を更新（Weblateを使用）。
+- SDKをバージョン35に更新（Android 15に対応）。
+- コードを調整。
+- 依存関係を更新。

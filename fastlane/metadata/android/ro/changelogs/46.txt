@@ -1,0 +1,8 @@
+1.25.1
+
+Jurnalul complet al modificărilor aici: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Adăugat suport pentru margini în jurul imaginilor codurilor de bare.
+- Traduceri actualizate (Weblate).
+- Actualizată versiunea Kotlin și dependențele.
+- Câteva adaptări în cod.

@@ -1,0 +1,12 @@
+1.23.0
+
+Jurnalul complet: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Adăugată traducerea în catalană (mulțumiri lui Paco Rivière).
+- Numele aplicației tradus în câteva limbi.
+- Comutator pentru ignorarea intrărilor duplicate din istoric.
+- Buton de anulare în snackbar la ștergerea unui element.
+- Eliminată dependența pentru vechea API Camera, păstrând doar CameraX.
+- Corectate erori la importul VCard.
+- Actualizate dependențele.
+- Câteva îmbunătățiri minore.

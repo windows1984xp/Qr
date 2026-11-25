@@ -9,7 +9,7 @@
     <string name="go_to_dialog_label">Ir al sitio web</string>
     <!-- ImageView Description -->
     <string name="image_view_description_flag">Bandera</string>
-    <string name="image_view_description_logo">Logo</string>
+    <string name="image_view_description_logo">Logotipo</string>
     <string name="image_view_description_type_icon">Tipo</string>
     <string name="image_view_description_bar_code">Código de barras</string>
     <string name="image_view_description_icon">Icono</string>
@@ -117,7 +117,7 @@
     <string name="scan_error_internet_information_label">¡No se obtuvo ninguna información sobre el producto porque parece que no hay conexión a internet!</string>
     <string name="scan_error_message_label">Mensaje de error: </string>
     <!-- Food Beauty and Pet Food Product -->
-    <string name="overview_tab_label">Descripción</string>
+    <string name="overview_tab_label">Visión de conjunto</string>
     <string name="ingredients_label">Ingredientes</string>
     <string name="nutrition_facts_tab_label">Nutrición</string>
     <!-- Overview -->
@@ -264,8 +264,8 @@
     <string name="matrix_uri_upi_id_label">UPI ID</string>
     <string name="matrix_uri_upi_payee_name_label">Nombre del beneficiario</string>
     <string name="matrix_uri_upi_amount_label">Importe</string>
-    <string name="matrix_uri_upi_currency_label">Currency</string>
-    <string name="matrix_uri_upi_description_label">Description</string>
+    <string name="matrix_uri_upi_currency_label">Moneda</string>
+    <string name="matrix_uri_upi_description_label">Descripción</string>
     <!-- Matrix Barcode URL Localisation Analysis -->
     <string name="matrix_localisation_latitude_label">Latitud</string>
     <string name="matrix_localisation_longitude_label">Longitud</string>
@@ -291,7 +291,7 @@
     <string name="snack_bar_message_save_bitmap_error">La imagen no se ha guardado… \n¿Memoria insuficiente?</string>
     <string name="snack_bar_message_share_bitmap_error">Ha ocurrido un error durante la configuración de compartir.</string>
     <!-- Actions -->
-    <string name="actions_label">Actions</string>
+    <string name="actions_label">Acciones</string>
     <string name="intent_chooser_share_title">"Compartir con…"</string>
     <string name="intent_chooser_mail_title">Enviar correo electrónico…</string>
     <string name="copy_barcode_label">Copiar el código de barras</string>

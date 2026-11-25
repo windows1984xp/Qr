@@ -1,0 +1,7 @@
+1.25.3
+
+変更履歴の全文はこちら: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- 翻訳を更新（Weblateを使用）。
+- QRコードからWi-Fiネットワークを追加する際に発生する可能性があるクラッシュを修正（Markus Fischさんに感謝）。
+- 依存関係を更新。

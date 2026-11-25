@@ -1,0 +1,7 @@
+1.26.1
+
+Llista completa de canvis aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Traduccions actualitzades (Weblate).
+- Ajustos menors a les icones de dreceres.
+- Dependències actualitzades.

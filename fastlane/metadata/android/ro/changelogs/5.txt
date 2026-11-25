@@ -1,4 +1,4 @@
 - Modificarea unei biblioteci care permite scanarea codurilor de bare.
-- Actualizări ale: versiunea Kotlin (1.7.10), SDK (API 33) și dependențelor.
+- Actualizări: versiunea Kotlin (1.7.10), SDK (API 33) și dependențe.
 - Îmbunătățirea codului.
 - Adăugarea pictogramei monocrome pentru Android 13.

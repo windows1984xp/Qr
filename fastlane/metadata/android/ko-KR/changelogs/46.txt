@@ -1,0 +1,8 @@
+1.25.1
+
+전체 변경 내역: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- 바코드 이미지 주변 여백 지원 추가.
+- 번역 업데이트 (Weblate).
+- Kotlin 버전 및 의존성 업데이트.
+- 코드 일부 조정.

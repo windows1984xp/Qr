@@ -1,0 +1,12 @@
+1.22.0
+
+Llista completa de canvis aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Substitució de dreceres estàtiques per dinàmiques (pots canviar-ho a la configuració).
+- Afegida drecera per generar codis QR des del porta-retalls (gràcies Austen).
+- Afegida la possibilitat d'URL de cerca personalitzades.
+- Afegida la opció per mostrar la imatge del codi de barres a la vista de resultats.
+- Correcció d'errors.
+- Millores de temes, estils i vistes.
+- Traduccions actualitzades (Weblate).
+- Dependències actualitzades.

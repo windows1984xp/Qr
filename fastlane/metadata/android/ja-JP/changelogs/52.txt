@@ -1,0 +1,7 @@
+1.26.3
+
+変更履歴の全文はこちら: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- 一次元バーコードを横向きで検出できなくなっていた問題を修正。
+- 翻訳を更新（Weblateを使用）。
+- 依存関係を更新。

@@ -1,0 +1,11 @@
+1.26.0
+
+Llista completa de canvis aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Traduccions actualitzades (Weblate).
+- Afegida la funció de seleccionar el tipus de codi de barres per escanejar (gràcies a purr purr).
+- Afegida una restricció per impedir escanejar el mateix codi de barres diverses vegades (es pot activar a les preferències) (gràcies a purr purr).
+- Actualitzat a Android 16 (API 36).
+- La versió mínima suportada ara és Android 6 (API 23).
+- Ajustos del codi.
+- Dependències actualitzades.

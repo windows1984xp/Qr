@@ -1,0 +1,11 @@
+1.26.0
+
+전체 변경 내역: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- 번역 업데이트 (Weblate).
+- 스캔할 바코드 유형을 선택하는 기능 추가 (감사: purr purr).
+- 같은 바코드를 여러 번 스캔하지 않도록 제한하는 기능 추가 (설정에서 활성화 가능) (감사: purr purr).
+- Android 16(API 36)으로 업데이트.
+- 최소 지원 버전을 Android 6(API 23)으로 변경.
+- 코드 조정.
+- 의존성 업데이트.

@@ -1,0 +1,11 @@
+1.24.2
+
+Jurnalul complet: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Adăugată traducerea completă în persană (mulțumiri lui Alireza Rashidi).
+- Adăugată traducere parțială în coreeană (mulțumiri lui skyblue7070).
+- Adăugată traducere parțială în norvegiană nynorsk (mulțumiri lui niedzwiedz63).
+- Traduceri actualizate (Weblate).
+- Actualizat SDK la versiunea 35 (compatibilitate Android 15).
+- Ajustări de cod.
+- Actualizate dependențele.

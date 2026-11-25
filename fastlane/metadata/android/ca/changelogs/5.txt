@@ -1,0 +1,4 @@
+- Modificació d'una llibreria per permetre escanejar codis de barres.
+- Actualització de: versió de Kotlin (1.7.10), SDK (API 33) i dependències.
+- Millores del codi.
+- Afegida la icona monocromàtica per a Android 13.

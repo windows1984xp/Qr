@@ -1,0 +1,12 @@
+1.23.0
+
+Llista completa de canvis aquí: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Afegida la traducció al català (gràcies a Paco Rivière).
+- Traduït el nom de l'aplicació en alguns idiomes.
+- Afegit un botó per ignorar entrades duplicades a l'historial.
+- Afegit un botó de desfer a la barra inferior quan s'elimina un element.
+- Eliminades les dependències d'implementació de l'antiga Camera API, deixant només la implementació CameraX.
+- Corregides fallades que es podien donar en importar VCard.
+- Dependències actualitzades.
+- Diverses millores menors.
