@@ -20,12 +20,15 @@
 
 package com.atharok.barcodescanner.presentation.views.fragments.barcodeImageEditor
 
+import android.app.Dialog
 import android.graphics.Bitmap
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.fragment.app.Fragment
+import com.atharok.barcodescanner.R
 import com.atharok.barcodescanner.common.extensions.serializable
 import com.atharok.barcodescanner.common.utils.BARCODE_IMAGE_GENERATOR_PROPERTIES_KEY
 import com.atharok.barcodescanner.databinding.FragmentBarcodeImageBinding
@@ -78,7 +81,12 @@ class BarcodeImageFragment : Fragment() {
                 is Resource.Success -> {
                     bitmap = it.data
                     bitmap?.let { localBitmap ->
-                        barcodeImageView.setImageBitmap(localBitmap)
+                        barcodeImageView.apply {
+                            setImageBitmap(localBitmap)
+                            setOnClickListener {
+                                showBarcodeInFullScreen(this)
+                            }
+                        }
                     }
                     progressBar.visibility = View.GONE
                 }
@@ -97,6 +105,17 @@ class BarcodeImageFragment : Fragment() {
             putSerializable(BARCODE_IMAGE_GENERATOR_PROPERTIES_KEY, properties)
         }
         if(activity != null) createBarcodeBitmap(properties)
+    }
+
+    private fun showBarcodeInFullScreen(imageView: ImageView) {
+        val dialog = Dialog(requireActivity(), R.style.AppTheme_FullScreenDialog)
+        val fullScreenImageView = ImageView(requireActivity()).apply {
+            setImageDrawable(imageView.drawable)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            setOnClickListener { dialog.dismiss() }
+        }
+        dialog.setContentView(fullScreenImageView)
+        dialog.show()
     }
 
     companion object {
