@@ -79,11 +79,11 @@ import com.atharok.barcodescanner.domain.entity.barcode.QrCodeErrorCorrectionLev
 import com.atharok.barcodescanner.domain.library.BarcodeBitmapAnalyser
 import com.atharok.barcodescanner.domain.library.BarcodeFormatChecker
 import com.atharok.barcodescanner.domain.library.BeepManager
+import com.atharok.barcodescanner.domain.library.ContactReader
 import com.atharok.barcodescanner.domain.library.DateConverter
 import com.atharok.barcodescanner.domain.library.Iban
 import com.atharok.barcodescanner.domain.library.InternetChecker
 import com.atharok.barcodescanner.domain.library.SettingsManager
-import com.atharok.barcodescanner.domain.library.VCardReader
 import com.atharok.barcodescanner.domain.library.VibratorAppCompat
 import com.atharok.barcodescanner.domain.library.wifiSetup.configuration.WifiSetupWithNewLibrary
 import com.atharok.barcodescanner.domain.library.wifiSetup.configuration.WifiSetupWithOldLibrary
@@ -294,7 +294,7 @@ val libraryModule: Module = module {
     single<SettingsManager> { SettingsManager(androidContext()) }
     single<BarcodeBitmapAnalyser>{ BarcodeBitmapAnalyser() }
     single<BarcodeFormatChecker> { BarcodeFormatChecker(androidContext()) }
-    single<VCardReader> { VCardReader(androidContext()) }
+    single<ContactReader> { ContactReader(androidContext()) }
     single<WifiSetupWithOldLibrary> { WifiSetupWithOldLibrary() }
     single<Iban> { Iban() }
     single<InternetChecker> { InternetChecker() }

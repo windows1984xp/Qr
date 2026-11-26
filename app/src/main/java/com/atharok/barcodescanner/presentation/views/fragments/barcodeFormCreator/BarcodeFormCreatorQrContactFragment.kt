@@ -1,6 +1,6 @@
 /*
  * Barcode Scanner
- * Copyright (C) 2021  Atharok
+ * Copyright (C) 2026  Atharok
  *
  * This file is part of Barcode Scanner.
  *
@@ -21,10 +21,14 @@
 package com.atharok.barcodescanner.presentation.views.fragments.barcodeFormCreator
 
 import android.Manifest
-import android.app.Activity
+import android.app.Activity.RESULT_OK
 import android.content.Intent
-import android.net.Uri
+import android.content.Intent.EXTRA_USE_SYSTEM_CONTACTS_PICKER
+import android.os.Build
 import android.os.Bundle
+import android.provider.ContactsContract
+import android.provider.ContactsPickerSessionContract.ACTION_PICK_CONTACTS
+import android.provider.ContactsPickerSessionContract.EXTRA_PICK_CONTACTS_REQUESTED_DATA_FIELDS
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -34,36 +38,51 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
-import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.atharok.barcodescanner.R
-import com.atharok.barcodescanner.common.extensions.convertToString
 import com.atharok.barcodescanner.common.utils.showSimpleDialog
 import com.atharok.barcodescanner.databinding.FragmentBarcodeFormCreatorQrContactBinding
+import com.atharok.barcodescanner.domain.entity.Contact
+import com.atharok.barcodescanner.domain.library.ContactReader
 import com.atharok.barcodescanner.domain.library.EzvcardBuilder
-import com.atharok.barcodescanner.domain.library.VCardReader
-import com.atharok.barcodescanner.presentation.intent.createPickContactIntent
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.textfield.MaterialAutoCompleteTextView
 import com.google.android.material.textfield.TextInputEditText
 import ezvcard.Ezvcard
-import ezvcard.VCard
-import ezvcard.parameter.EmailType
-import ezvcard.parameter.TelephoneType
-import ezvcard.property.Email
-import ezvcard.property.Telephone
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.koin.android.ext.android.inject
 
 /**
- * A simple [Fragment] subclass.
+ * Fragment that generates a QR code containing a contact (vCard).
  */
 class BarcodeFormCreatorQrContactFragment : AbstractBarcodeFormCreatorQrFragment() {
 
-    private val vCardReader: VCardReader by inject()
+    private val contactReader: ContactReader by inject()
 
     private var _binding: FragmentBarcodeFormCreatorQrContactBinding? = null
     private val viewBinding get() = _binding!!
 
     private var alertDialog: AlertDialog? = null
+
+    private val mailTypes by lazy {
+        listOf(
+            getString(R.string.spinner_type_work),
+            getString(R.string.spinner_type_home),
+            getString(R.string.spinner_type_other)
+        )
+    }
+
+    private val phoneTypes by lazy {
+        listOf(
+            getString(R.string.spinner_type_mobile),
+            getString(R.string.spinner_type_work),
+            getString(R.string.spinner_type_home),
+            getString(R.string.spinner_type_fax),
+            getString(R.string.spinner_type_other)
+        )
+    }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentBarcodeFormCreatorQrContactBinding.inflate(inflater, container, false)
@@ -73,7 +92,7 @@ class BarcodeFormCreatorQrContactFragment : AbstractBarcodeFormCreatorQrFragment
 
     override fun onDestroyView() {
         super.onDestroyView()
-        _binding=null
+        _binding = null
         alertDialog?.dismiss()
     }
 
@@ -94,7 +113,6 @@ class BarcodeFormCreatorQrContactFragment : AbstractBarcodeFormCreatorQrFragment
                 viewBinding.fragmentBarcodeFormCreatorQrContactFirstNameInputEditText.text.toString(),
                 getCivil()
             )
-
             createOrganization(viewBinding.fragmentBarcodeFormCreatorQrContactOrganisationInputEditText.text.toString())
             createJobTitle(viewBinding.fragmentBarcodeFormCreatorQrContactJobTitleInputEditText.text.toString())
             createUrl(viewBinding.fragmentBarcodeFormCreatorQrContactWebSiteInputEditText.text.toString())
@@ -137,11 +155,7 @@ class BarcodeFormCreatorQrContactFragment : AbstractBarcodeFormCreatorQrFragment
 
     private fun configureMailAutoCompleteTextView(){
         configureAutoCompleteTextView(
-            values = arrayOf(
-                getString(R.string.spinner_type_work),
-                getString(R.string.spinner_type_home),
-                getString(R.string.spinner_type_other)
-            ),
+            values = mailTypes,
             autoCompleteTextView1 = viewBinding.contactMail1AutoCompleteTextView,
             autoCompleteTextView2 = viewBinding.contactMail2AutoCompleteTextView,
             autoCompleteTextView3 = viewBinding.contactMail3AutoCompleteTextView,
@@ -150,13 +164,7 @@ class BarcodeFormCreatorQrContactFragment : AbstractBarcodeFormCreatorQrFragment
 
     private fun configurePhoneAutoCompleteTextView(){
         configureAutoCompleteTextView(
-            values = arrayOf(
-                getString(R.string.spinner_type_mobile),
-                getString(R.string.spinner_type_work),
-                getString(R.string.spinner_type_home),
-                getString(R.string.spinner_type_fax),
-                getString(R.string.spinner_type_other)
-            ),
+            values = phoneTypes,
             autoCompleteTextView1 = viewBinding.contactPhone1AutoCompleteTextView,
             autoCompleteTextView2 = viewBinding.contactPhone2AutoCompleteTextView,
             autoCompleteTextView3 = viewBinding.contactPhone3AutoCompleteTextView,
@@ -164,19 +172,25 @@ class BarcodeFormCreatorQrContactFragment : AbstractBarcodeFormCreatorQrFragment
     }
 
     private fun configureAutoCompleteTextView(
-        values: Array<String>,
+        values: List<String>,
         autoCompleteTextView1: MaterialAutoCompleteTextView,
         autoCompleteTextView2: MaterialAutoCompleteTextView,
         autoCompleteTextView3: MaterialAutoCompleteTextView,
     ){
         val adapter = ArrayAdapter<String>(requireContext(), R.layout.template_spinner_item, values)
         adapter.setDropDownViewResource(R.layout.template_spinner_item)
-        autoCompleteTextView1.setAdapter(adapter)
-        autoCompleteTextView1.setText(adapter.getItem(0), false)
-        autoCompleteTextView2.setAdapter(adapter)
-        autoCompleteTextView2.setText(adapter.getItem(0), false)
-        autoCompleteTextView3.setAdapter(adapter)
-        autoCompleteTextView3.setText(adapter.getItem(0), false)
+        autoCompleteTextView1.apply {
+            setAdapter(adapter)
+            setText(adapter.getItem(0), false)
+        }
+        autoCompleteTextView2.apply {
+            setAdapter(adapter)
+            setText(adapter.getItem(0), false)
+        }
+        autoCompleteTextView3.apply {
+            setAdapter(adapter)
+            setText(adapter.getItem(0), false)
+        }
     }
 
     private fun getCivil(): String {
@@ -184,220 +198,169 @@ class BarcodeFormCreatorQrContactFragment : AbstractBarcodeFormCreatorQrFragment
             .findViewById<RadioButton>(viewBinding.fragmentBarcodeFormCreatorQrContactCivilRadioGroup.checkedRadioButtonId)
             .text.toString()
 
-        return if(civilText==getString(R.string.qr_code_text_radio_button_label_none)) "" else civilText
+        return if(civilText == getString(R.string.qr_code_text_radio_button_label_none)) "" else civilText
     }
 
-    // ---- Importation From Contact ---------------------------------------------------------------
+    // ---- Import from Contact --------------------------------------------------------------------
 
     private fun configureOnClickImportFromContact(){
         viewBinding.fragmentBarcodeFormCreatorQrContactImportationButton.setOnClickListener {
-            requestPermission.launch(Manifest.permission.READ_CONTACTS)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.CINNAMON_BUN) {
+                val requestedFields = arrayListOf(
+                    ContactsContract.CommonDataKinds.StructuredName.CONTENT_ITEM_TYPE,
+                    ContactsContract.CommonDataKinds.Organization.CONTENT_ITEM_TYPE,
+                    ContactsContract.CommonDataKinds.Website.CONTENT_ITEM_TYPE,
+                    ContactsContract.CommonDataKinds.Email.CONTENT_ITEM_TYPE,
+                    ContactsContract.CommonDataKinds.Phone.CONTENT_ITEM_TYPE,
+                    ContactsContract.CommonDataKinds.StructuredPostal.CONTENT_ITEM_TYPE,
+                    //ContactsContract.CommonDataKinds.Note.CONTENT_ITEM_TYPE
+                )
+                val intent = Intent(ACTION_PICK_CONTACTS).apply {
+                    putExtra(EXTRA_USE_SYSTEM_CONTACTS_PICKER, true)
+                    putStringArrayListExtra(
+                        EXTRA_PICK_CONTACTS_REQUESTED_DATA_FIELDS,
+                        requestedFields
+                    )
+                }
+                pickContact.launch(intent)
+            } else {
+                requestPermission.launch(Manifest.permission.READ_CONTACTS)
+            }
         }
     }
 
-    private fun fillAllField(vCard: VCard){
+    private fun fillAllField(contact: Contact) {
         clearAllInputs()
 
-        if (vCard.structuredName != null) {
-            viewBinding.fragmentBarcodeFormCreatorQrContactNameInputEditText.setText(vCard.structuredName.family)
-            viewBinding.fragmentBarcodeFormCreatorQrContactFirstNameInputEditText.setText(
-                vCard.structuredName.given
-            )
-        }
+        viewBinding.fragmentBarcodeFormCreatorQrContactNameInputEditText.setText(contact.lastName)
 
-        if (vCard.organization != null && vCard.organization.values?.isNotEmpty() == true)
-            viewBinding.fragmentBarcodeFormCreatorQrContactOrganisationInputEditText.setText(
-                vCard.organization.values.map { it }.convertToString()
-            )
+        viewBinding.fragmentBarcodeFormCreatorQrContactFirstNameInputEditText.setText(contact.firstName)
 
-        if (vCard.titles?.isNotEmpty() == true) {
-            viewBinding.fragmentBarcodeFormCreatorQrContactJobTitleInputEditText.setText(
-                vCard.titles.map { it.value }.convertToString()
-            )
-        }
+        viewBinding.fragmentBarcodeFormCreatorQrContactOrganisationInputEditText.setText(contact.organization)
 
-        if (vCard.urls?.isNotEmpty() == true)
-            viewBinding.fragmentBarcodeFormCreatorQrContactWebSiteInputEditText.setText(
-                vCard.urls.map { it.value }.convertToString()
-            )
+        viewBinding.fragmentBarcodeFormCreatorQrContactWebSiteInputEditText.setText(contact.website)
 
-        if (vCard.emails?.isNotEmpty() == true)
+        if (contact.emails.isNotEmpty())
             fillEmailField(
                 viewBinding.fragmentBarcodeFormCreatorQrContactMail1InputEditText,
                 viewBinding.contactMail1AutoCompleteTextView,
-                vCard.emails.first()
+                contact.emails.first()
             )
 
-        if (vCard.emails.size > 1)
+        if (contact.emails.size > 1)
             fillEmailField(
                 viewBinding.fragmentBarcodeFormCreatorQrContactMail2InputEditText,
                 viewBinding.contactMail2AutoCompleteTextView,
-                vCard.emails[1]
+                contact.emails[1]
             )
 
-        if (vCard.emails.size > 2)
+        if (contact.emails.size > 2)
             fillEmailField(
                 viewBinding.fragmentBarcodeFormCreatorQrContactMail3InputEditText,
                 viewBinding.contactMail3AutoCompleteTextView,
-                vCard.emails[2]
+                contact.emails[2]
             )
 
-        if (vCard.telephoneNumbers?.isNotEmpty() == true)
+        if (contact.phones.isNotEmpty())
             fillPhoneField(
                 viewBinding.fragmentBarcodeFormCreatorQrContactPhone1InputEditText,
                 viewBinding.contactPhone1AutoCompleteTextView,
-                vCard.telephoneNumbers.first()
+                contact.phones.first()
             )
 
-        if (vCard.telephoneNumbers.size > 1)
+        if (contact.phones.size > 1)
             fillPhoneField(
                 viewBinding.fragmentBarcodeFormCreatorQrContactPhone2InputEditText,
                 viewBinding.contactPhone2AutoCompleteTextView,
-                vCard.telephoneNumbers[1]
+                contact.phones[1]
             )
 
-        if (vCard.telephoneNumbers.size > 2)
+        if (contact.phones.size > 2)
             fillPhoneField(
                 viewBinding.fragmentBarcodeFormCreatorQrContactPhone3InputEditText,
                 viewBinding.contactPhone3AutoCompleteTextView,
-                vCard.telephoneNumbers[2]
+                contact.phones[2]
             )
 
-        if (vCard.addresses?.isNotEmpty() == true) {
-            viewBinding.fragmentBarcodeFormCreatorQrContactStreetAddressInputEditText.setText(
-                vCard.addresses.map { it.streetAddress }.convertToString()
-            )
-            viewBinding.fragmentBarcodeFormCreatorQrContactPostalCodeInputEditText.setText(
-                vCard.addresses.map { it.postalCode }.convertToString()
-            )
-            viewBinding.fragmentBarcodeFormCreatorQrContactCityInputEditText.setText(
-                vCard.addresses.map { it.locality }.convertToString()
-            )
-            viewBinding.fragmentBarcodeFormCreatorQrContactCountryInputEditText.setText(
-                vCard.addresses.map { it.country }.convertToString()
-            )
-            viewBinding.fragmentBarcodeFormCreatorQrContactRegionInputEditText.setText(
-                vCard.addresses.map { it.region }.convertToString()
-            )
+        viewBinding.fragmentBarcodeFormCreatorQrContactStreetAddressInputEditText.setText(contact.structuredPostal)
+    }
+
+    private fun fillEmailField(editText: TextInputEditText, autoCompleteTextView: MaterialAutoCompleteTextView, email: Pair<String, Int>) {
+        editText.setText(email.first)
+
+        val typeIndex = when(email.second) {
+            ContactsContract.CommonDataKinds.Email.TYPE_WORK -> 0
+            ContactsContract.CommonDataKinds.Email.TYPE_HOME -> 1
+            else -> 2
         }
 
-        if (vCard.notes?.isNotEmpty() == true)
-            viewBinding.fragmentBarcodeFormCreatorQrContactNotesInputEditText.setText(
-                vCard.notes.map { it.value }.convertToString()
-            )
+        autoCompleteTextView.setText(mailTypes[typeIndex], false)
     }
 
-    private fun fillEmailField(editText: TextInputEditText, autoCompleteTextView: MaterialAutoCompleteTextView, email: Email){
-        editText.setText(email.value)
+    private fun fillPhoneField(editText: TextInputEditText, autoCompleteTextView: MaterialAutoCompleteTextView, phone: Pair<String, Int>) {
+        editText.setText(phone.first)
 
-        if(email.types.isNotEmpty()) {
-            val emailType: EmailType = email.types.first()
-            val index = getEmailTypeIndex(emailType)
+        val typeIndex = when(phone.second) {
+            ContactsContract.CommonDataKinds.Phone.TYPE_MOBILE -> 0
+            ContactsContract.CommonDataKinds.Phone.TYPE_WORK -> 1
+            ContactsContract.CommonDataKinds.Phone.TYPE_HOME -> 2
+            ContactsContract.CommonDataKinds.Phone.TYPE_FAX_HOME, ContactsContract.CommonDataKinds.Phone.TYPE_FAX_WORK, ContactsContract.CommonDataKinds.Phone.TYPE_OTHER_FAX -> 3
+            else -> 4
+        }
 
-            autoCompleteTextView.setSelection(index)
-        } else autoCompleteTextView.setSelection(2)
-    }
-
-    /*private fun fillEmailField(editText: TextInputEditText, spinner: Spinner, email: Email){
-        editText.setText(email.value)
-
-        if(email.types.isNotEmpty()) {
-            val emailType: EmailType = email.types.first()
-            val index = getEmailSpinnerIndex(emailType)
-
-            spinner.setSelection(index)
-        } else spinner.setSelection(2)
-    }*/
-
-    private fun getEmailTypeIndex(emailType: EmailType): Int = when (emailType) {
-        EmailType.WORK -> 0
-        EmailType.HOME -> 1
-        else -> 2
-    }
-
-    /*private fun fillPhoneField(editText: TextInputEditText, spinner: Spinner, phone: Telephone){
-        editText.setText(phone.text)
-
-        if(phone.types.isNotEmpty()) {
-            val phoneType = phone.types.first()
-            val index = getPhoneSpinnerIndex(phoneType)
-
-            spinner.setSelection(index)
-        } else spinner.setSelection(4)
-    }*/
-
-    private fun fillPhoneField(editText: TextInputEditText, autoCompleteTextView: MaterialAutoCompleteTextView, phone: Telephone){
-        editText.setText(phone.text)
-
-        if(phone.types.isNotEmpty()) {
-            val phoneType = phone.types.first()
-            val index = getPhoneTypeIndex(phoneType)
-
-            autoCompleteTextView.setSelection(index)
-        } else autoCompleteTextView.setSelection(4)
-    }
-
-    private fun getPhoneTypeIndex(phoneType: TelephoneType): Int = when (phoneType) {
-        TelephoneType.CELL -> 0
-        TelephoneType.WORK -> 1
-        TelephoneType.HOME -> 2
-        TelephoneType.FAX -> 3
-        else -> 4
+        autoCompleteTextView.setText(phoneTypes[typeIndex], false)
     }
 
     // ---- Contact Activity ----
 
-    /**
-     * Gère les données récupérer des contacts.
-     */
-    private val resultContactActivity: ActivityResultLauncher<Intent> =
+    private val pickContact: ActivityResultLauncher<Intent> =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            val uri: Uri? = result.data?.data
-            if (result.resultCode == Activity.RESULT_OK && uri != null){
-
-                // Convertie l'uri du contact en String
-                val vCardStr = vCardReader.readVCardFromContactUri(uri)
-                try {
-                    Ezvcard.parse(vCardStr).first()?.let { vCard ->
-                        fillAllField(vCard)
+            if(result.resultCode == RESULT_OK) {
+                result.data?.data?.let { uri ->
+                    lifecycleScope.launch {
+                        try {
+                            val contact = withContext(Dispatchers.IO) { contactReader.readFromContactUri(uri) }
+                            if (contact != null) {
+                                fillAllField(contact)
+                            } else {
+                                showDialog(
+                                    titleRes = R.string.error,
+                                    message = getString(
+                                        R.string.scan_error_exception_label,
+                                        "No data found."
+                                    )
+                                )
+                            }
+                        } catch (e: ContactReader.ContactReadException) {
+                            showDialog(
+                                titleRes = R.string.error,
+                                message = getString(
+                                    R.string.scan_error_exception_label,
+                                    "Failed to read contact : $e"
+                                )
+                            )
+                        }
                     }
-                } catch (e: NoClassDefFoundError) {
-                    showDialog(
-                        titleRes = R.string.error,
-                        message = getString(R.string.scan_error_exception_label, e.toString())
-                    )
-                } catch (e: Exception) {
-                    showDialog(
-                        titleRes = R.string.error,
-                        message = getString(R.string.scan_error_exception_label, e.toString())
-                    )
                 }
             }
         }
 
-    private fun openContactActivity(){
-        val intent: Intent = createPickContactIntent()
-        resultContactActivity.launch(intent)
-    }
 
+    // ---- Permissions (Android 16 or less) ----
 
-    // ---- Permissions ----
-
-    /**
-     * Gère le resultat de la demande de permission d'accès aux contacts.
-     */
     private val requestPermission: ActivityResultLauncher<String> =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) {
-            if(it) openContactActivity() else managePermissionsDenied()
+            if(it) {
+                val intent = Intent(Intent.ACTION_PICK, ContactsContract.Contacts.CONTENT_URI)
+                pickContact.launch(intent)
+            } else {
+                Snackbar.make(
+                    viewBinding.root,
+                    getString(R.string.snack_bar_message_permission_refused),
+                    Snackbar.LENGTH_SHORT
+                ).show()
+            }
         }
-
-    private fun managePermissionsDenied() {
-        Snackbar.make(
-            viewBinding.root,
-            getString(R.string.snack_bar_message_permission_refused),
-            Snackbar.LENGTH_SHORT
-        ).show()
-    }
 
     // ----
 
@@ -410,18 +373,18 @@ class BarcodeFormCreatorQrContactFragment : AbstractBarcodeFormCreatorQrFragment
         viewBinding.fragmentBarcodeFormCreatorQrContactWebSiteInputEditText.setText("")
 
         viewBinding.fragmentBarcodeFormCreatorQrContactMail1InputEditText.setText("")
-        viewBinding.contactMail1AutoCompleteTextView.setSelection(0)
+        viewBinding.contactMail1AutoCompleteTextView.setText(mailTypes[0], false)
         viewBinding.fragmentBarcodeFormCreatorQrContactMail2InputEditText.setText("")
-        viewBinding.contactMail2AutoCompleteTextView.setSelection(0)
+        viewBinding.contactMail2AutoCompleteTextView.setText(mailTypes[0], false)
         viewBinding.fragmentBarcodeFormCreatorQrContactMail3InputEditText.setText("")
-        viewBinding.contactMail3AutoCompleteTextView.setSelection(0)
+        viewBinding.contactMail3AutoCompleteTextView.setText(mailTypes[0], false)
 
         viewBinding.fragmentBarcodeFormCreatorQrContactPhone1InputEditText.setText("")
-        viewBinding.contactPhone1AutoCompleteTextView.setSelection(0)
+        viewBinding.contactPhone1AutoCompleteTextView.setText(phoneTypes[0], false)
         viewBinding.fragmentBarcodeFormCreatorQrContactPhone2InputEditText.setText("")
-        viewBinding.contactPhone2AutoCompleteTextView.setSelection(0)
+        viewBinding.contactPhone2AutoCompleteTextView.setText(phoneTypes[0], false)
         viewBinding.fragmentBarcodeFormCreatorQrContactPhone3InputEditText.setText("")
-        viewBinding.contactPhone3AutoCompleteTextView.setSelection(0)
+        viewBinding.contactPhone3AutoCompleteTextView.setText(phoneTypes[0], false)
 
         viewBinding.fragmentBarcodeFormCreatorQrContactStreetAddressInputEditText.setText("")
         viewBinding.fragmentBarcodeFormCreatorQrContactPostalCodeInputEditText.setText("")

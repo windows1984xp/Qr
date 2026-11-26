@@ -57,10 +57,6 @@ fun createPickImageIntent(): Intent = Intent(Intent.ACTION_PICK).apply {
     type = "image/*"
 }
 
-fun createPickContactIntent(): Intent = Intent(Intent.ACTION_PICK, ContactsContract.Contacts.CONTENT_URI).apply {
-    type = ContactsContract.CommonDataKinds.Phone.CONTENT_TYPE
-}
-
 fun createPickWifiNetworkIntent(): Intent = Intent(WifiManager.ACTION_PICK_WIFI_NETWORK)
 
 @RequiresApi(Build.VERSION_CODES.R)
