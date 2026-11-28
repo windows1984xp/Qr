@@ -1,0 +1,11 @@
+1.27.0
+
+Llista completa de canvis a: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- Ara apunta a Android 17.
+- La versió mínima suportada ara és Android 7.
+- A Android 17 i superiors, generar un codi QR d'un contacte ara utilitza el selector de contactes, de tal manera que no cal el permís de contactes.
+- Afegida la opció de mostrar el codi de barres a pantalla completa.
+- Afegit un analitzador específic per a codis UPI.
+- Traduccions actualitzades (Weblate).
+- Dependències actualitzades.
