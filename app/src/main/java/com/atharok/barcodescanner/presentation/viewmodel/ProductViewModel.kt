@@ -38,7 +38,6 @@ class ProductViewModel(private val productUseCase: ProductUseCase): ViewModel() 
     }
 
     override fun onCleared() {
-        super.onCleared()
         productUseCase.productObserver.value = null
     }
 }

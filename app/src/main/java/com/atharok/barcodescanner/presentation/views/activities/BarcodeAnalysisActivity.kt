@@ -30,6 +30,7 @@ import com.atharok.barcodescanner.R
 import com.atharok.barcodescanner.common.extensions.convertToString
 import com.atharok.barcodescanner.common.extensions.serializable
 import com.atharok.barcodescanner.common.utils.BARCODE_KEY
+import com.atharok.barcodescanner.common.utils.findBarcodeType
 import com.atharok.barcodescanner.databinding.ActivityBarcodeAnalysisBinding
 import com.atharok.barcodescanner.domain.entity.analysis.BarcodeAnalysis
 import com.atharok.barcodescanner.domain.entity.analysis.BookBarcodeAnalysis
@@ -49,9 +50,7 @@ import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.a
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.analysis.foodProduct.FoodAnalysisFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.analysis.musicProduct.MusicAnalysisFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.analysis.unknownProduct.ProductAnalysisFragment
-import org.koin.android.ext.android.get
 import org.koin.androidx.viewmodel.ext.android.viewModel
-import org.koin.core.parameter.parametersOf
 
 class BarcodeAnalysisActivity: BaseActivity() {
 
@@ -85,7 +84,9 @@ class BarcodeAnalysisActivity: BaseActivity() {
         changeToolbarText(barcode)
         when {
             barcode.is1DProductBarcodeFormat -> configureProductRemoteAPI(barcode)
-            else -> configureDefaultBarcodeAnalysisView(DefaultBarcodeAnalysis(barcode))
+            else -> {
+                configureDefaultBarcodeAnalysisView(DefaultBarcodeAnalysis(barcode))
+            }
         }
     }
 
@@ -169,54 +170,71 @@ class BarcodeAnalysisActivity: BaseActivity() {
 
     // ---- Configuration de la vue principale en fonction du type de code-barres / produits ----
 
-    private fun configureFoodAnalysisView(
-        barcodeAnalysis: FoodBarcodeAnalysis
-    ) {
+    private fun configureFoodAnalysisView(barcodeAnalysis: FoodBarcodeAnalysis) {
         // The Top Bar color change on scroll has been disabled, as the TabLayout in this view created an inconsistent visual contrast.
         removeAppBarLayoutScrollBehaviour()
 
-        updateTypeIntoDatabase(barcodeAnalysis = barcodeAnalysis)
+        updateTypeAndNameIntoDatabase(
+            barcode = barcodeAnalysis.barcode,
+            newType = when(barcodeAnalysis.source) {
+                RemoteAPI.OPEN_FOOD_FACTS -> BarcodeType.FOOD
+                RemoteAPI.OPEN_PET_FOOD_FACTS -> BarcodeType.PET_FOOD
+                RemoteAPI.OPEN_BEAUTY_FACTS -> BarcodeType.BEAUTY
+                else -> BarcodeType.UNKNOWN_PRODUCT
+            },
+            newName = barcodeAnalysis.name
+        )
+        
         configureContentFragment(
             fragment = FoodAnalysisFragment.newInstance(barcodeAnalysis),
             barcodeAnalysis = barcodeAnalysis
         )
     }
 
-    private fun configureMusicAnalysisView(
-        barcodeAnalysis: MusicBarcodeAnalysis
-    ) {
-        updateTypeIntoDatabase(barcodeAnalysis = barcodeAnalysis)
+    private fun configureMusicAnalysisView(barcodeAnalysis: MusicBarcodeAnalysis) {
+        updateTypeAndNameIntoDatabase(
+            barcode = barcodeAnalysis.barcode,
+            newType = BarcodeType.MUSIC,
+            newName = barcodeAnalysis.album?.let { album ->
+                barcodeAnalysis.artists?.convertToString()?.let { artist ->
+                    "$album - $artist"
+                } ?: album
+            }
+        )
+        
         configureContentFragment(
             fragment = MusicAnalysisFragment.newInstance(barcodeAnalysis),
             barcodeAnalysis = barcodeAnalysis
         )
     }
 
-    private fun configureBookAnalysisView(
-        barcodeAnalysis: BookBarcodeAnalysis
-    ) {
-        updateTypeIntoDatabase(barcodeAnalysis = barcodeAnalysis)
+    private fun configureBookAnalysisView(barcodeAnalysis: BookBarcodeAnalysis) {
+        updateTypeAndNameIntoDatabase(
+            barcode = barcodeAnalysis.barcode,
+            newType = BarcodeType.BOOK,
+            newName = barcodeAnalysis.title
+        )
+        
         configureContentFragment(
             fragment = BookAnalysisFragment.newInstance(barcodeAnalysis),
             barcodeAnalysis = barcodeAnalysis
         )
     }
 
-    private fun configureUnknownProductAnalysisView(
-        barcodeAnalysis: UnknownProductBarcodeAnalysis
-    ) {
+    private fun configureUnknownProductAnalysisView(barcodeAnalysis: UnknownProductBarcodeAnalysis) {
         configureContentFragment(
             fragment = ProductAnalysisFragment.newInstance(barcodeAnalysis),
             barcodeAnalysis = barcodeAnalysis
         )
     }
 
-    private fun configureDefaultBarcodeAnalysisView(
-        barcodeAnalysis: DefaultBarcodeAnalysis
-    ) = configureContentFragment(
-        fragment = DefaultBarcodeAnalysisFragment.newInstance(barcodeAnalysis),
-        barcodeAnalysis = barcodeAnalysis
-    )
+    private fun configureDefaultBarcodeAnalysisView(barcodeAnalysis: DefaultBarcodeAnalysis) {
+        updateTypeIntoDatabase(barcodeAnalysis.barcode, findBarcodeType(barcodeAnalysis.barcode))
+        configureContentFragment(
+            fragment = DefaultBarcodeAnalysisFragment.newInstance(barcodeAnalysis),
+            barcodeAnalysis = barcodeAnalysis
+        )
+    }
 
     private fun configureContentFragment(fragment: Fragment, barcodeAnalysis: BarcodeAnalysis) {
         replaceFragment(
@@ -264,47 +282,40 @@ class BarcodeAnalysisActivity: BaseActivity() {
 
     // ---- Database Update ----
 
-    private fun updateTypeIntoDatabase(barcodeAnalysis: BarcodeAnalysis) {
-        val barcode = barcodeAnalysis.barcode
-        val newBarcodeType = barcodeAnalysis.source.barcodeType
+    private fun updateTypeAndNameIntoDatabase(barcode: Barcode, newType: BarcodeType, newName: String?) {
 
-        val productName: String? = when {
-            barcode.name != "" -> barcode.name
-            barcodeAnalysis is FoodBarcodeAnalysis -> barcodeAnalysis.name
-            barcodeAnalysis is BookBarcodeAnalysis -> barcodeAnalysis.title
-            barcodeAnalysis is MusicBarcodeAnalysis -> barcodeAnalysis.album?.let { album ->
-                barcodeAnalysis.artists?.convertToString()?.let { artist ->
-                    "$album - $artist"
-                } ?: album
-            }
-            else -> null
-        }
+        val name = if(barcode.name != "") barcode.name else newName
 
-        if (!productName.isNullOrBlank()) {
-            if (barcode.name != productName || barcode.getBarcodeType() != newBarcodeType)
+        if (!name.isNullOrBlank()) {
+            if (barcode.name != name || barcode.getBarcodeType() != newType)
                 databaseBarcodeViewModel.updateTypeAndName(
-                    barcode.scanDate,
-                    newBarcodeType,
-                    productName.trim()
+                    date = barcode.scanDate,
+                    barcodeType = newType,
+                    name = name.trim()
                 )
         } else {
-            if (barcode.getBarcodeType() != newBarcodeType)
-                databaseBarcodeViewModel.updateType(barcode.scanDate, newBarcodeType)
+            if (barcode.getBarcodeType() != newType)
+                databaseBarcodeViewModel.updateType(barcode.scanDate, newType)
         }
 
-        barcode.name = productName ?: ""
-        barcode.type = newBarcodeType.name
+        barcode.name = name ?: ""
+        barcode.type = newType.name
+    }
+
+    private fun updateTypeIntoDatabase(barcode: Barcode, newType: BarcodeType) {
+        if(barcode.getBarcodeType() == newType) return
+        databaseBarcodeViewModel.updateType(barcode.scanDate, newType)
+        barcode.type = newType.name
     }
 
     /**
      * Met à jour le contenu du code-barres.
      */
     fun updateBarcodeContents(barcode: Barcode, newContents: String) {
-        if(barcode.contents == newContents)
-            return
+        if(barcode.contents == newContents) return
 
         barcode.contents = newContents
-        barcode.type = get<BarcodeType> { parametersOf(barcode) }.name
+        barcode.type = findBarcodeType(barcode).name
         barcode.updateCountry()
 
         databaseBarcodeViewModel.update(

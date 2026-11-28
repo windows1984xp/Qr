@@ -25,8 +25,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.atharok.barcodescanner.R
+import com.atharok.barcodescanner.common.utils.parseBarcode
 import com.atharok.barcodescanner.databinding.FragmentBarcodeAboutContentsBinding
 import com.atharok.barcodescanner.domain.entity.analysis.BarcodeAnalysis
+import com.atharok.barcodescanner.domain.library.qrParser.UPIParsedResult
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.BarcodeAnalysisFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.contents.BarcodeMatrixAgendaFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.contents.BarcodeMatrixContactFragment
@@ -34,14 +36,13 @@ import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.c
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.contents.BarcodeMatrixLocalisationFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.contents.BarcodeMatrixPhoneFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.contents.BarcodeMatrixSmsFragment
+import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.contents.BarcodeMatrixUpiFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.contents.BarcodeMatrixUriFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.contents.BarcodeMatrixWifiFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.contents.BarcodeTextFragment
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.client.result.ParsedResult
 import com.google.zxing.client.result.ParsedResultType
-import org.koin.android.ext.android.get
-import org.koin.core.parameter.parametersOf
 
 class BarcodeAboutContentsFragment: BarcodeAnalysisFragment<BarcodeAnalysis>() {
 
@@ -61,9 +62,7 @@ class BarcodeAboutContentsFragment: BarcodeAnalysisFragment<BarcodeAnalysis>() {
     override fun start(analysis: BarcodeAnalysis) {
         val barcode = analysis.barcode
 
-        val parsedResult: ParsedResult = get {
-            parametersOf(barcode.contents, barcode.getBarcodeFormat())
-        }
+        val parsedResult = parseBarcode(barcode)
 
         val displayResult = parsedResult.displayResult
 
@@ -108,7 +107,12 @@ class BarcodeAboutContentsFragment: BarcodeAnalysisFragment<BarcodeAnalysis>() {
                 ParsedResultType.TEXT -> BarcodeTextFragment::class
                 ParsedResultType.ADDRESSBOOK -> BarcodeMatrixContactFragment::class
                 ParsedResultType.EMAIL_ADDRESS -> BarcodeMatrixEmailFragment::class
-                ParsedResultType.URI -> BarcodeMatrixUriFragment::class
+                ParsedResultType.URI -> {
+                    when(parsedResult) {
+                        is UPIParsedResult -> BarcodeMatrixUpiFragment::class
+                        else -> BarcodeMatrixUriFragment::class
+                    }
+                }
                 ParsedResultType.GEO -> BarcodeMatrixLocalisationFragment::class
                 ParsedResultType.TEL -> BarcodeMatrixPhoneFragment::class
                 ParsedResultType.SMS -> BarcodeMatrixSmsFragment::class

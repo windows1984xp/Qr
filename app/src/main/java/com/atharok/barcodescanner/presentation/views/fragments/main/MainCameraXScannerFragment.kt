@@ -57,8 +57,7 @@ import com.atharok.barcodescanner.common.extensions.is1DProductBarcode
 import com.atharok.barcodescanner.common.extensions.is2DBarcode
 import com.atharok.barcodescanner.common.extensions.toIntent
 import com.atharok.barcodescanner.common.utils.BARCODE_KEY
-import com.atharok.barcodescanner.common.utils.KOIN_NAMED_ERROR_CORRECTION_LEVEL_BY_RESULT
-import com.atharok.barcodescanner.common.utils.KOIN_NAMED_ERROR_CORRECTION_LEVEL_BY_STRING
+import com.atharok.barcodescanner.common.utils.getQrCodeErrorCorrectionLevel
 import com.atharok.barcodescanner.databinding.FragmentMainCameraXScannerBinding
 import com.atharok.barcodescanner.domain.entity.barcode.Barcode
 import com.atharok.barcodescanner.domain.entity.barcode.QrCodeErrorCorrectionLevel
@@ -79,7 +78,6 @@ import com.google.zxing.Result
 import org.koin.android.ext.android.get
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 import org.koin.core.parameter.parametersOf
-import org.koin.core.qualifier.named
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import kotlin.math.max
@@ -510,8 +508,7 @@ class MainCameraXScannerFragment : BaseFragment(), CameraBarcodeAnalyzer.Barcode
     private fun onSuccessfulScanFromCamera(result: Result) {
         val contents = result.text
         val formatName = result.barcodeFormat?.name
-        val errorCorrectionLevel: QrCodeErrorCorrectionLevel =
-            get(named(KOIN_NAMED_ERROR_CORRECTION_LEVEL_BY_RESULT)) { parametersOf(result) }
+        val errorCorrectionLevel: QrCodeErrorCorrectionLevel = getQrCodeErrorCorrectionLevel(result)
 
         onSuccessfulScan(contents, formatName, errorCorrectionLevel) { barcode ->
             // Si l'application a été ouverte via une application tierce
@@ -550,10 +547,7 @@ class MainCameraXScannerFragment : BaseFragment(), CameraBarcodeAnalyzer.Barcode
     private fun onSuccessfulScanFromImage(intentResult: Intent) {
         val contents = intentResult.getStringExtra(SCAN_RESULT)
         val formatName = intentResult.getStringExtra(SCAN_RESULT_FORMAT)
-        val errorCorrectionLevel: QrCodeErrorCorrectionLevel =
-            get(named(KOIN_NAMED_ERROR_CORRECTION_LEVEL_BY_STRING)) {
-                parametersOf(intentResult.getStringExtra(SCAN_RESULT_ERROR_CORRECTION_LEVEL))
-            }
+        val errorCorrectionLevel: QrCodeErrorCorrectionLevel = getQrCodeErrorCorrectionLevel(intentResult.getStringExtra(SCAN_RESULT_ERROR_CORRECTION_LEVEL))
 
         onSuccessfulScan(contents, formatName, errorCorrectionLevel) { barcode ->
             // Si l'application a été ouverte via une application tierce

@@ -20,11 +20,6 @@
 
 package com.atharok.barcodescanner.common.utils
 
-// -------------------------------------- Scope Name Session ---------------------------------------
-
-const val KOIN_NAMED_ERROR_CORRECTION_LEVEL_BY_RESULT = "koinNamedErrorCorrectionLevelByResult"
-const val KOIN_NAMED_ERROR_CORRECTION_LEVEL_BY_STRING = "koinNamedErrorCorrectionLevelByString"
-
 // ------------------------------------------ BUNDLE KEY -------------------------------------------
 
 // Clé du Bundle associé à l'URI d'une image.

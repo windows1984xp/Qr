@@ -30,8 +30,7 @@ import android.os.Bundle
 import android.view.inputmethod.InputMethodManager
 import androidx.annotation.RequiresApi
 import com.atharok.barcodescanner.R
-import com.atharok.barcodescanner.common.utils.KOIN_NAMED_ERROR_CORRECTION_LEVEL_BY_RESULT
-import com.atharok.barcodescanner.common.utils.KOIN_NAMED_ERROR_CORRECTION_LEVEL_BY_STRING
+import com.atharok.barcodescanner.common.utils.findBarcodeType
 import com.atharok.barcodescanner.data.api.CoverArtArchiveService
 import com.atharok.barcodescanner.data.api.MusicBrainzService
 import com.atharok.barcodescanner.data.api.OpenBeautyFactsService
@@ -136,6 +135,7 @@ import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.a
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.actions.PhoneActionsFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.actions.ProductActionsFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.actions.SmsActionsFragment
+import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.actions.UPIActionsFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.actions.UrlActionsFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.actions.WifiActionsFragment
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeFormCreator.AbstractBarcodeFormCreatorFragment
@@ -166,19 +166,11 @@ import com.atharok.barcodescanner.presentation.views.fragments.main.MainBarcodeC
 import com.atharok.barcodescanner.presentation.views.fragments.main.MainBarcodeHistoryFragment
 import com.atharok.barcodescanner.presentation.views.fragments.main.MainCameraXScannerFragment
 import com.atharok.barcodescanner.presentation.views.fragments.main.MainSettingsFragment
-import com.google.zxing.BarcodeFormat
 import com.google.zxing.MultiFormatWriter
-import com.google.zxing.Result
-import com.google.zxing.ResultMetadataType
-import com.google.zxing.client.result.ParsedResult
-import com.google.zxing.client.result.ParsedResultType
-import com.google.zxing.client.result.ResultParser
 import org.koin.android.ext.koin.androidApplication
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
-import org.koin.core.parameter.parametersOf
-import org.koin.core.qualifier.named
 import org.koin.dsl.module
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -226,65 +218,8 @@ val androidModule: Module = module {
             scanDate = System.currentTimeMillis(),
             errorCorrectionLevel = qrErrorCorrectionLevel.name
         ).apply {
-            type = get<BarcodeType> {
-                parametersOf(this)
-            }.name
+            type = findBarcodeType(this).name
         }
-    }
-
-    factory { (contents: String, format: BarcodeFormat) ->
-        val result = Result(contents, null, null, format)
-        ResultParser.parseResult(result)
-    }
-
-    factory<BarcodeType> { (barcode: Barcode) ->
-        when {
-            barcode.is1DProductBarcodeFormat -> {
-                if(barcode.isBookBarcode()) BarcodeType.BOOK else BarcodeType.UNKNOWN_PRODUCT
-            }
-            barcode.is1DIndustrialBarcodeFormat -> BarcodeType.INDUSTRIAL
-            else -> {
-                val parsedResult: ParsedResult = get {
-                    parametersOf(barcode.contents, barcode.getBarcodeFormat())
-                }
-                when(parsedResult.type){
-                    ParsedResultType.ADDRESSBOOK -> BarcodeType.CONTACT
-                    ParsedResultType.EMAIL_ADDRESS -> BarcodeType.MAIL
-                    ParsedResultType.PRODUCT -> BarcodeType.UNKNOWN_PRODUCT
-                    ParsedResultType.URI -> BarcodeType.URL
-                    ParsedResultType.TEXT -> BarcodeType.TEXT
-                    ParsedResultType.GEO -> BarcodeType.LOCALISATION
-                    ParsedResultType.TEL -> BarcodeType.PHONE
-                    ParsedResultType.SMS -> BarcodeType.SMS
-                    ParsedResultType.CALENDAR -> BarcodeType.AGENDA
-                    ParsedResultType.WIFI -> BarcodeType.WIFI
-                    ParsedResultType.ISBN -> BarcodeType.BOOK
-                    ParsedResultType.VIN -> BarcodeType.TEXT
-                    else -> BarcodeType.UNKNOWN
-                }
-            }
-        }
-    }
-
-    factory<QrCodeErrorCorrectionLevel>(named(KOIN_NAMED_ERROR_CORRECTION_LEVEL_BY_STRING)) { (errorCorrectionLevel: String?) ->
-        when(errorCorrectionLevel){
-            "L" -> QrCodeErrorCorrectionLevel.L
-            "M" -> QrCodeErrorCorrectionLevel.M
-            "Q" -> QrCodeErrorCorrectionLevel.Q
-            "H" -> QrCodeErrorCorrectionLevel.H
-            else -> QrCodeErrorCorrectionLevel.NONE
-        }
-    }
-
-    factory<QrCodeErrorCorrectionLevel>(named(KOIN_NAMED_ERROR_CORRECTION_LEVEL_BY_RESULT)) { (result: Result) ->
-        var errorCorrectionLevel: QrCodeErrorCorrectionLevel = QrCodeErrorCorrectionLevel.NONE
-        result.resultMetadata?.let { metadata ->
-            val errorCorrectionLevelStr = metadata[ResultMetadataType.ERROR_CORRECTION_LEVEL] as? String
-            errorCorrectionLevel = get(named(KOIN_NAMED_ERROR_CORRECTION_LEVEL_BY_STRING)) {
-                parametersOf(errorCorrectionLevelStr)
-            }
-        }
-        errorCorrectionLevel
     }
 
     factory { Bundle() }
@@ -587,6 +522,7 @@ val fragmentsModule = module {
             BarcodeType.SMS -> SmsActionsFragment::class
             BarcodeType.TEXT -> DefaultActionsFragment::class
             BarcodeType.URL -> UrlActionsFragment::class
+            BarcodeType.UPI -> UPIActionsFragment::class
             BarcodeType.WIFI -> WifiActionsFragment::class
             BarcodeType.FOOD -> FoodActionsFragment::class
             BarcodeType.PET_FOOD -> PetFoodActionsFragment::class

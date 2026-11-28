@@ -20,20 +20,17 @@
 
 package com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.contents
 
+import com.atharok.barcodescanner.common.utils.parseBarcode
 import com.atharok.barcodescanner.domain.entity.analysis.BarcodeAnalysis
 import com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.BarcodeAnalysisFragment
 import com.google.zxing.client.result.ParsedResult
-import org.koin.android.ext.android.get
-import org.koin.core.parameter.parametersOf
 
 abstract class AbstractBarcodeMatrixFragment : BarcodeAnalysisFragment<BarcodeAnalysis>() {
 
     override fun start(analysis: BarcodeAnalysis) {
         start(
             product = analysis,
-            parsedResult = get {
-                parametersOf(analysis.barcode.contents, analysis.barcode.getBarcodeFormat())
-            }
+            parsedResult = parseBarcode(analysis.barcode)
         )
     }
 

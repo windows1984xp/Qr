@@ -4,59 +4,68 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    tools:context=".presentation.views.fragments.barcodeAnalysis.contents.BarcodeMatrixUpiParsedFragment">
+    tools:context=".presentation.views.fragments.barcodeAnalysis.contents.BarcodeMatrixUpiFragment">
+
+    <!-- Uri -->
+    <com.atharok.barcodescanner.presentation.customView.BarcodeParsedView
+        android:id="@+id/fragment_barcode_matrix_upi_uri_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="@dimen/normal_margin"
+        app:title_text="@string/matrix_uri_url_label" />
 
     <View
-        android:id="@+id/fragment_barcode_matrix_upi_parsed_separator"
+        android:id="@+id/fragment_barcode_matrix_upi_separator"
         android:layout_width="wrap_content"
         android:layout_height="@dimen/stroke_width"
         android:background="?colorOutline"
-        android:paddingTop="@dimen/large_margin"
-        android:layout_centerHorizontal="true"/>
+        android:layout_marginTop="@dimen/large_margin"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/fragment_barcode_matrix_upi_uri_layout"/>
 
     <!-- UPI ID -->
     <com.atharok.barcodescanner.presentation.customView.BarcodeParsedView
-        android:id="@+id/fragment_barcode_matrix_upi_parsed_upi_id_layout"
+        android:id="@+id/fragment_barcode_matrix_upi_id_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingTop="@dimen/large_margin"
-        android:layout_below="@id/fragment_barcode_matrix_upi_parsed_separator"
+        android:layout_below="@id/fragment_barcode_matrix_upi_separator"
         app:title_text="@string/matrix_uri_upi_id_label" />
 
     <!-- Payee Name -->
     <com.atharok.barcodescanner.presentation.customView.BarcodeParsedView
-        android:id="@+id/fragment_barcode_matrix_upi_parsed_payee_name_layout"
+        android:id="@+id/fragment_barcode_matrix_upi_payee_name_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingTop="@dimen/large_margin"
-        android:layout_below="@id/fragment_barcode_matrix_upi_parsed_upi_id_layout"
+        android:layout_below="@id/fragment_barcode_matrix_upi_id_layout"
         app:title_text="@string/matrix_uri_upi_payee_name_label" />
 
     <!-- Amount -->
     <com.atharok.barcodescanner.presentation.customView.BarcodeParsedView
-        android:id="@+id/fragment_barcode_matrix_upi_parsed_amount_layout"
+        android:id="@+id/fragment_barcode_matrix_upi_amount_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingTop="@dimen/large_margin"
-        android:layout_below="@id/fragment_barcode_matrix_upi_parsed_payee_name_layout"
+        android:layout_below="@id/fragment_barcode_matrix_upi_payee_name_layout"
         app:title_text="@string/matrix_uri_upi_amount_label" />
 
     <!-- Currency -->
     <com.atharok.barcodescanner.presentation.customView.BarcodeParsedView
-        android:id="@+id/fragment_barcode_matrix_upi_parsed_currency_layout"
+        android:id="@+id/fragment_barcode_matrix_upi_currency_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingTop="@dimen/large_margin"
-        android:layout_below="@id/fragment_barcode_matrix_upi_parsed_amount_layout"
+        android:layout_below="@id/fragment_barcode_matrix_upi_amount_layout"
         app:title_text="@string/matrix_uri_upi_currency_label" />
 
     <!-- Description -->
     <com.atharok.barcodescanner.presentation.customView.BarcodeParsedView
-        android:id="@+id/fragment_barcode_matrix_upi_parsed_description_layout"
+        android:id="@+id/fragment_barcode_matrix_upi_description_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingTop="@dimen/large_margin"
-        android:layout_below="@id/fragment_barcode_matrix_upi_parsed_currency_layout"
+        android:layout_below="@id/fragment_barcode_matrix_upi_currency_layout"
         app:title_text="@string/matrix_uri_upi_description_label" />
 
 </RelativeLayout>

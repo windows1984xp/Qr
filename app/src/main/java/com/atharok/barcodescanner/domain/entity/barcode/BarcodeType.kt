@@ -32,6 +32,7 @@ enum class BarcodeType(val stringResource: Int, val drawableResource: Int): Seri
     SMS(R.string.qr_code_type_name_sms, R.drawable.baseline_textsms_24),
     TEXT(R.string.qr_code_type_name_text, R.drawable.baseline_text_fields_24),
     URL(R.string.qr_code_type_name_web_site, R.drawable.baseline_web_24),
+    UPI(R.string.qr_code_type_name_upi, R.drawable.outline_payment_24),
     WIFI(R.string.qr_code_type_name_wifi, R.drawable.baseline_wifi_24),
     FOOD(R.string.bar_code_type_food, R.drawable.baseline_restaurant_24),
     PET_FOOD(R.string.bar_code_type_pet_food, R.drawable.baseline_pets_24),

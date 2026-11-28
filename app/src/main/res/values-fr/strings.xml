@@ -52,6 +52,7 @@
     <string name="qr_code_type_name_web_site">Site Web</string>
     <string name="qr_code_type_name_contact">Contact</string>
     <string name="qr_code_type_name_epc">QR Code EPC</string>
+    <string name="qr_code_type_name_upi">UPI</string>
     <string name="qr_code_type_name_mail">Courriel</string>
     <string name="qr_code_type_name_sms">SMS</string>
     <string name="qr_code_type_name_phone">Téléphone</string>
@@ -326,6 +327,7 @@
     <string name="action_add_to_contacts">Ajouter aux contacts</string>
     <string name="action_share_vcf_file">Partager au format VCF</string>
     <string name="action_show_location">Montrer l\'emplacement</string>
+    <string name="action_open">Ouvrir</string>
     <string name="action_open_link">Ouvrir le lien</string>
     <string name="action_modify_barcode">Modifier le code-barres</string>
     <string name="action_assign_a_name">Assigner un nom</string>

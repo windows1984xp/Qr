@@ -20,19 +20,16 @@
 
 package com.atharok.barcodescanner.presentation.views.fragments.barcodeAnalysis.actions
 
+import com.atharok.barcodescanner.common.utils.parseBarcode
 import com.atharok.barcodescanner.domain.entity.barcode.Barcode
 import com.google.zxing.client.result.ParsedResult
-import org.koin.android.ext.android.get
-import org.koin.core.parameter.parametersOf
 
 abstract class AbstractParsedResultActionsFragment: AbstractActionsFragment() {
 
     override fun configureActionItems(barcode: Barcode) {
         configureActionItems(
             barcode = barcode,
-            parsedResult = get {
-                parametersOf(barcode.contents, barcode.getBarcodeFormat())
-            }
+            parsedResult = parseBarcode(barcode)
         )
     }
 

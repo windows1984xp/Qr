@@ -53,15 +53,8 @@ class BarcodeMatrixUriFragment: AbstractBarcodeMatrixFragment() {
         if(parsedResult is URIParsedResult && parsedResult.type == ParsedResultType.URI) {
             val uri = parsedResult.uri
             viewBinding.fragmentBarcodeMatrixUriUrlLayout.setContentsText(uri)
+            @Suppress("DEPRECATION")
             configureIsPossiblyMaliciousURI(parsedResult.isPossiblyMaliciousURI)
-            if(uri.startsWith("upi")) {
-                applyFragment(
-                    containerViewId = viewBinding.fragmentBarcodeMatrixUriParsedLayout.id,
-                    fragment = BarcodeMatrixUpiParsedFragment.newInstance(uri)
-                )
-            } else {
-                viewBinding.fragmentBarcodeMatrixUriParsedLayout.visibility = View.GONE
-            }
         } else {
             viewBinding.root.visibility = View.GONE
         }

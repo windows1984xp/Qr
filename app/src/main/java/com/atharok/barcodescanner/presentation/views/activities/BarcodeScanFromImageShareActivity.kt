@@ -25,7 +25,7 @@ import android.net.Uri
 import android.os.Bundle
 import com.atharok.barcodescanner.common.extensions.parcelable
 import com.atharok.barcodescanner.common.utils.BARCODE_KEY
-import com.atharok.barcodescanner.common.utils.KOIN_NAMED_ERROR_CORRECTION_LEVEL_BY_RESULT
+import com.atharok.barcodescanner.common.utils.getQrCodeErrorCorrectionLevel
 import com.atharok.barcodescanner.domain.entity.barcode.Barcode
 import com.atharok.barcodescanner.domain.entity.barcode.QrCodeErrorCorrectionLevel
 import com.atharok.barcodescanner.presentation.intent.createStartActivityIntent
@@ -34,7 +34,6 @@ import com.google.zxing.Result
 import org.koin.android.ext.android.get
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.core.parameter.parametersOf
-import org.koin.core.qualifier.named
 
 class BarcodeScanFromImageShareActivity: BarcodeScanFromImageAbstractActivity() {
 
@@ -61,8 +60,7 @@ class BarcodeScanFromImageShareActivity: BarcodeScanFromImageAbstractActivity() 
 
             if(contents != null && formatName != null){
 
-                val errorCorrectionLevel: QrCodeErrorCorrectionLevel =
-                    get(named(KOIN_NAMED_ERROR_CORRECTION_LEVEL_BY_RESULT)) { parametersOf(result) }
+                val errorCorrectionLevel: QrCodeErrorCorrectionLevel = getQrCodeErrorCorrectionLevel(result)
 
                 val barcode: Barcode = get { parametersOf(contents, formatName, errorCorrectionLevel) }
 
