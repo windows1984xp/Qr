@@ -1,0 +1,11 @@
+1.27.0
+
+전체 변경 내역: https://gitlab.com/Atharok/BarcodeScanner/-/releases
+
+- 대상 버전을 Android 17로 업데이트.
+- 최소 지원 버전을 Android 7로 변경.
+- Android 17 이상에서는 연락처로 QR 코드를 생성할 때 연락처 선택 도구(Contact Picker)를 사용하므로 더 이상 연락처 권한이 필요하지 않음.
+- 바코드를 전체 화면으로 표시하는 기능 추가.
+- UPI 코드 전용 파서 추가.
+- 번역 업데이트 (Weblate).
+- 의존성 업데이트.
