@@ -680,4 +680,6 @@
     <string name="preferences_switch_scan_barcode_type_filter_label">Barcodetypes die gescand mogen worden</string>
     <string name="non_whitelisted_barcode_title">%s niet toegestaan</string>
     <string name="uppercase">Hoofdletters</string>
+    <string name="action_open">Openen</string>
+    <string name="qr_code_type_name_upi">UPI</string>
 </resources>
