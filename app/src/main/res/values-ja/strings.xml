@@ -672,4 +672,6 @@
     <string name="bdd_music_brainz_description_label">MusicBrainzは、音楽のメタデータを収集し、一般に公開しているオープンな音楽百科事典です。</string>
     <string name="bdd_open_library_description_label">Open Libraryは、言語を問わず、出版されたすべての書籍を目録に登録することを目指す無料のデータベースです。</string>
     <string name="dependency_by">作成者: %1$s</string>
+    <string name="qr_code_type_name_upi">UPI</string>
+    <string name="action_open">開く</string>
 </resources>
