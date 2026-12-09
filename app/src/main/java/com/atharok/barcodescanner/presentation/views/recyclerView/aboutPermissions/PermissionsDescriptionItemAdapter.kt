@@ -20,6 +20,7 @@
 
 package com.atharok.barcodescanner.presentation.views.recyclerView.aboutPermissions
 
+import android.os.Build
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -27,7 +28,12 @@ import com.atharok.barcodescanner.databinding.RecyclerViewItemAboutBinding
 
 class PermissionsDescriptionItemAdapter: RecyclerView.Adapter<PermissionsDescriptionItemHolder>() {
 
-    private val permissionsDescriptionArray: Array<PermissionsDescription> = PermissionsDescription.entries.toTypedArray()
+    private val permissionsDescriptionArray: Array<PermissionsDescription> =
+        PermissionsDescription.entries
+            .filter { permission ->
+                permission != PermissionsDescription.CONTACT || Build.VERSION.SDK_INT < 37
+            }
+            .toTypedArray()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PermissionsDescriptionItemHolder {
         val layoutInflater = LayoutInflater.from(parent.context)
