@@ -740,4 +740,6 @@
     <string name="preferences_scan_rate_limit_duration_label">Продолжительность ограничения скорости</string>
     <string name="preferences_scan_rate_limit_duration_summary">%s</string>
     <string name="uppercase">Верхний регистр</string>
+    <string name="qr_code_type_name_upi">UPI</string>
+    <string name="action_open">Открыть</string>
 </resources>

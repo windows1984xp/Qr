@@ -744,4 +744,6 @@
     <string name="preferences_scan_rate_limit_duration_label">Dauer der Ratenbegrenzung</string>
     <string name="preferences_scan_rate_limit_duration_summary">%s</string>
     <string name="uppercase">Großbuchstaben</string>
+    <string name="qr_code_type_name_upi">UPI</string>
+    <string name="action_open">Öffnen</string>
 </resources>

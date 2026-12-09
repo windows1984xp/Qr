@@ -680,4 +680,6 @@
     <string name="preferences_switch_scan_barcode_type_filter_label">Selecione tipos de código de barras para escanear</string>
     <string name="non_whitelisted_barcode_title">%s Não Permitido</string>
     <string name="uppercase">Caixa alta</string>
+    <string name="qr_code_type_name_upi">UPI</string>
+    <string name="action_open">Abrir</string>
 </resources>

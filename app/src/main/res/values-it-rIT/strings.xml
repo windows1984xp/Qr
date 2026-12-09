@@ -677,4 +677,6 @@
     <string name="preferences_switch_scan_rate_limit_label">Attiva la limitazione della velocità di scansione</string>
     <string name="preferences_scan_rate_limit_duration_label">Durata della limitazione</string>
     <string name="uppercase">Maiuscolo</string>
+    <string name="qr_code_type_name_upi">UPI</string>
+    <string name="action_open">Apri</string>
 </resources>

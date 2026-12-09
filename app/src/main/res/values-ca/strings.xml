@@ -292,7 +292,7 @@
     <string name="intent_filter_scan_by_image">Escaneja una imatge</string>
     <string name="scan_error_short_information_label">S\'ha produït un error en cercar informació!</string>
     <string name="scan_information_label">Apunta al codi de barres per escanejar</string>
-    <string name="barcode_scanned_label">S\'ha escanejat %1$s codi QR!</string>
+    <string name="barcode_scanned_label">%1$s escannejat!</string>
     <string name="barcode_not_found_on_api_label">No s\'ha trobat informació a %1$s.</string>
     <string name="about_barcode_label">Quant al codi de barres</string>
     <string name="about_barcode_content_label">Codi de barres: %1$s</string>
@@ -384,7 +384,7 @@
     <string name="matrix_contact_name_label">Nom</string>
     <string name="matrix_contact_organisation_label">Organització</string>
     <string name="matrix_agenda_name_event_label">Nom de l\'esdeveniment</string>
-    <string name="matrix_agenda_start_date_event_label">Comença</string>
+    <string name="matrix_agenda_start_date_event_label">Inici</string>
     <string name="matrix_agenda_end_date_event_label">Fi</string>
     <string name="matrix_agenda_place_event_label">Lloc</string>
     <string name="matrix_agenda_description_event_label">Descripció</string>
@@ -535,7 +535,7 @@
     <string name="preferences_switch_dark_theme_label">Fosc</string>
     <string name="preferences_switch_black_theme_label">Negre</string>
     <string name="preferences_color">Color principal</string>
-    <string name="preferences_color_material_you">System (Material You)</string>
+    <string name="preferences_color_material_you">Sistema (Material You)</string>
     <string name="preferences_color_blue">Blau</string>
     <string name="preferences_color_orange">Taronja</string>
     <string name="preferences_color_green">Verd</string>
@@ -678,4 +678,6 @@
     <string name="preferences_switch_scan_rate_limit_label">Habilita el límit de velocitat d\'escaneig</string>
     <string name="preferences_scan_rate_limit_duration_label">Durada de la limitació</string>
     <string name="preferences_scan_rate_limit_duration_summary">%s</string>
+    <string name="qr_code_type_name_upi">UPI</string>
+    <string name="action_open">Obrir</string>
 </resources>
